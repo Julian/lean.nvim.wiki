@@ -2,6 +2,21 @@ This page collects a number of additional links or snippets which may be helpful
 
 Feel free to add your own, or add links to your dotfiles.
 
+Preventing the Progress Bars from Horizontally Shifting Your File
+-----------------------------------------------------------------
+
+By default, (neo)vim will automatically show and hide the "sign column", which is where `lean.nvim` shows progress information (in highly technical terms, "orange bars").
+
+<img width="220" alt="Orange bars" src="https://user-images.githubusercontent.com/329822/136205220-55ce4b93-2a8e-4306-b061-438d76be03da.png">
+
+If you prefer that the sign column be shown always, even when no orange bars are shown indicating progress, the vim option to do so is:
+
+```lua
+vim.opt.signcolumn = "yes"
+```
+
+which you can put in your configuration.
+
 Mathlib Style Linting
 ---------------------
 
