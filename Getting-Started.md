@@ -21,6 +21,17 @@ to do so globally.
 
 If you do not already use a plugin manager for `neovim`, download [vim-plug following its installation instructions](https://github.com/junegunn/vim-plug#neovim).
 
+Then add:
+
+```vim
+Plug 'Julian/lean.nvim'
+Plug 'neovim/nvim-lspconfig'
+Plug 'nvim-lua/plenary.nvim'
+Plug 'hrsh7th/nvim-compe'
+```
+
+to your `~/.config/nvim/init.vim` following the [vim-plug example](https://github.com/junegunn/vim-plug#example).
+
 ### For packer.nvim
 
 TODO
