@@ -138,3 +138,7 @@ for Lean files. You may for instance want to set:
 -- Always show the orange bars column for progress
 vim.opt_local.signcolumn = "yes"
 ```
+
+## Further Resources
+
+* [defaults.nvim](https://github.com/mjlbach/defaults.nvim) which contains a further starting point for a neovim configuration
