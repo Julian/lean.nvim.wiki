@@ -7,6 +7,14 @@ If whilst getting started with `lean.nvim` you don't already have a preferred `n
 Install a recent neovim (one newer than 0.5.1) from [the neovim releases page](https://github.com/neovim/neovim/releases).
 Ensure you put it somewhere on your shell's `PATH`, and that it is executable.
 
+On macOS, the best way to do so is instead [via Homebrew](https://brew.sh/). Once you have it installed, run:
+
+```
+brew install --HEAD neovim
+```
+
+to install the latest version.
+
 ## Install `lean-language-server`
 
 Install `node` and `npm` from your operating system's package manager, and use `npm` to install `lean-language-server` by running:
