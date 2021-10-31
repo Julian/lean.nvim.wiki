@@ -17,7 +17,7 @@ brew install --HEAD neovim
 
 to install the latest version.
 
-## Install `lean-language-server`
+## Install `lean-language-server` (only required for Lean 3)
 
 Install `node` and `npm` from your operating system's package manager, and use `npm` to install `lean-language-server` by running:
 
@@ -70,6 +70,14 @@ Create a new file, `~/.config/neovim/plugin/lean.lua`, whose contents are:
 -- For the minute, it will still work fine, but in the future this
 -- example will be updated to show how to use the replacement plugin.
 vim.opt.completeopt = { 'menuone', 'noselect' }
+
+-- Always show sign column.
+-- The sign column is used by the LSP support to show diagnostics
+-- (the E, W, etc. characters on the side)
+-- as well as by the Lean plugin to show the orange bars.
+-- By default the sign column is only shown if there are signs to show,
+-- which means the buffer will constantly jump right and left.
+vim.opt.signcolumn = "yes:1"
 
 -- Enable nvim-compe, with 3 completion sources, including LSP
 require'compe'.setup{
@@ -141,6 +149,7 @@ vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
 )
 ```
 
+<!--
 Create a second file, `~/.config/nvim/after/ftplugin/lean3.lua` containing specific settings
 for Lean files. You may for instance want to set:
 
@@ -148,6 +157,7 @@ for Lean files. You may for instance want to set:
 -- Always show the orange bars column for progress
 vim.opt_local.signcolumn = "yes"
 ```
+-->
 
 ## Further Resources
 
