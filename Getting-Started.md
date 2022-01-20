@@ -61,7 +61,7 @@ git clone https://github.com/Julian/lean.nvim.git
 
 ## Configuration Files
 
-Create a new file, `~/.config/neovim/plugin/lean.lua`, whose contents are:
+Create a new file, `~/.config/neovim/ftplugin/lean.lua`, whose contents are:
 
 ```lua
 -- Required for nvim-compe to work.
