@@ -71,7 +71,7 @@ require('lean').setup{
 }
 ```
 resulting in e.g.
-```lean
+```lua
 require('lean').setup{
     abbreviations = { builtin = true },
     lsp = { on_attach = on_attach },
