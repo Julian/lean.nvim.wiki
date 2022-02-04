@@ -46,3 +46,38 @@ Live Grep
 [Configuration](https://github.com/Julian/dotfiles/blob/317070220ab0ed2512d3190915aa1d1d98d1b161/.config/nvim/ftplugin/lean.lua#L4-L8)
 
 [![asciicast](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF.svg)](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF)
+
+
+Passing arguments to the lean server (timeout and memory settings)
+------------------------------------------------------------------
+
+
+If you have a configuration file for lean.nvim like `~/.config/neovim/plugin/lean.lua` or `~/.config/nvim/plugin/lean.lua` (as described in [these getting started instructions](https://github.com/Julian/lean.nvim/wiki/Getting-Started)), you can have nvim pass arguments to the lean server on startup. This can be used to set lean options like timeout and memory.
+
+In that file, find the block like 
+```lua
+require('lean').setup{
+   ... = ...,
+}
+```
+and add a field `cmd` to the value for `lsp3` (or `lsp`) like so:
+```lua
+require('lean').setup{
+  -- whatever other options you set
+  lsp3 = {
+    cmd = { 'lean-language-server', '--stdio', '--', '-M', '4096', '-T', '3000000' },
+    -- on_attach = on_attach or whatever else you set here
+  },
+}
+```
+resulting in e.g.
+```lean
+require('lean').setup{
+    abbreviations = { builtin = true },
+    lsp = { on_attach = on_attach },
+    lsp3 = { on_attach = on_attach,
+             cmd = { 'lean-language-server', '--stdio', '--', '-M', '4096', '-T', '3000000' },
+             },
+    mappings = true,
+}
+```
