@@ -2,8 +2,7 @@ This page collects a number of additional links or snippets which may be helpful
 
 Feel free to add your own, or add links to your dotfiles.
 
-Preventing the Progress Bars from Horizontally Shifting Your File
------------------------------------------------------------------
+## Preventing the Progress Bars from Horizontally Shifting Your File
 
 By default, (neo)vim will automatically show and hide the "sign column", which is where `lean.nvim` shows progress information (in highly technical terms, "orange bars").
 
@@ -17,8 +16,7 @@ vim.opt.signcolumn = "yes"
 
 which you can put in your configuration.
 
-Mathlib Style Linting
----------------------
+## Mathlib Style Linting
 
 The below configuration for [nvim-lint](https://github.com/mfussenegger/nvim-lint):
 
@@ -40,17 +38,14 @@ should work for showing [`mathlib` style lint](https://github.com/leanprover-com
 
 ![linting](https://user-images.githubusercontent.com/329822/128485044-b2e0c740-0c8a-45ce-99dc-0c32bc0c6a9e.png)
 
-Live Grep
----------
+## Live Grep
 
 [Configuration](https://github.com/Julian/dotfiles/blob/317070220ab0ed2512d3190915aa1d1d98d1b161/.config/nvim/ftplugin/lean.lua#L4-L8)
 
 [![asciicast](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF.svg)](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF)
 
 
-Passing arguments to the lean server (timeout and memory settings)
-------------------------------------------------------------------
-
+## Passing Arguments to the `lean` Server (e.g. timeout & memory settings)
 
 If you have a configuration file for lean.nvim like `~/.config/neovim/plugin/lean.lua` or `~/.config/nvim/plugin/lean.lua` (as described in [these getting started instructions](https://github.com/Julian/lean.nvim/wiki/Getting-Started)), you can have nvim pass arguments to the lean server on startup. This can be used to set lean options like timeout and memory.
 
@@ -80,4 +75,14 @@ require('lean').setup{
              },
     mappings = true,
 }
+```
+
+## Automatically Moving the Infoview on Screen Resize
+
+You can use the `infoview.reposition` function to move an infoview window to where it "belongs".
+
+If you do so in an `autocmd`, specifically on `VimResized` events, you can move the infoview whenever the screen resizes:
+
+```lua
+vim.api.nvim_create_autocmd('VimResized', { callback = require('lean.infoview').reposition })
 ```
