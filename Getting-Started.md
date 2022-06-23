@@ -148,6 +148,8 @@ vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
 )
 ```
 
-## Further Resources
+## Install
 
-* [defaults.nvim](https://github.com/mjlbach/defaults.nvim) which contains a further starting point for a neovim configuration
+The first time you start up `nvim`, you may now need to run `:PlugInstall` to install the aforementioned plugins you configured.
+
+You may see errors during this startup which you can ignore, they come from not having installed `lean.nvim` or its dependencies, but the next time you start `nvim` up after running `:PlugInstall`, they should disappear.
