@@ -47,7 +47,7 @@ should work for showing [`mathlib` style lint](https://github.com/leanprover-com
 
 ## Passing Arguments to the `lean` Server (e.g. timeout & memory settings)
 
-If you have a configuration file for lean.nvim like `~/.config/neovim/plugin/lean.lua` or `~/.config/nvim/plugin/lean.lua` (as described in [these getting started instructions](https://github.com/Julian/lean.nvim/wiki/Getting-Started)), you can have nvim pass arguments to the lean server on startup. This can be used to set lean options like timeout and memory.
+If you have a configuration file for lean.nvim like `~/.config/nvim/plugin/lean.lua` (as described in [these getting started instructions](https://github.com/Julian/lean.nvim/wiki/Getting-Started)), you can have nvim pass arguments to the lean server on startup. This can be used to set lean options like timeout and memory.
 
 In that file, find the block like 
 ```lua
