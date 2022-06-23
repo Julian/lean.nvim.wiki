@@ -68,7 +68,7 @@ git clone https://github.com/Julian/lean.nvim.git
 
 ## Configuration Files
 
-Create a new file, `~/.config/neovim/plugin/lean.lua`, whose contents are:
+Create a new file, `~/.config/nvim/plugin/lean.lua`, whose contents are:
 
 ```lua
 -- Always show sign column.
