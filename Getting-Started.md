@@ -80,7 +80,8 @@ Create a new file, `~/.config/nvim/plugin/lean.lua`, whose contents are:
 vim.opt.signcolumn = "yes:1"
 
 -- Enable nvim-cmp, with 3 completion sources, including LSP
-require'cmp'.setup{
+local cmp = require'cmp'
+cmp.setup{
     mapping = cmp.mapping.preset.insert({
       ['<C-b>'] = cmp.mapping.scroll_docs(-4),
       ['<C-f>'] = cmp.mapping.scroll_docs(4),
@@ -94,6 +95,7 @@ require'cmp'.setup{
       { name = 'buffer' },
     })
 }
+
 -- You may want to reference the nvim-cmp documentation for further
 -- configuration of completion: https://github.com/hrsh7th/nvim-cmp#recommended-configuration
 
