@@ -29,15 +29,19 @@ to do so globally.
 
 ## Install `lean.nvim` and its dependencies
 
-If you do not already use a plugin manager for `neovim`, download [vim-plug following its installation instructions](https://github.com/junegunn/vim-plug#neovim).
-
-Then add:
+If you do not already use a plugin manager for `neovim`, download [vim-plug following its installation instructions](https://github.com/junegunn/vim-plug#neovim). The correct configuration path for `neovim` is likely `~/.config/nvim/init.vim` on your system, so add:
 
 ```vim
+call plug#begin()
 Plug 'Julian/lean.nvim'
 Plug 'neovim/nvim-lspconfig'
 Plug 'nvim-lua/plenary.nvim'
-Plug 'hrsh7th/nvim-compe'
+
+Plug 'hrsh7th/cmp-nvim-lsp'
+Plug 'hrsh7th/cmp-buffer'
+Plug 'hrsh7th/cmp-path'
+Plug 'hrsh7th/nvim-cmp'
+call plug#end()
 ```
 
 to your `~/.config/nvim/init.vim` following the [vim-plug example](https://github.com/junegunn/vim-plug#example).
@@ -53,7 +57,10 @@ If you use [pathogen](https://github.com/tpope/vim-pathogen) as your plugin mana
 ```sh
 # your pathogen bundle directory
 cd $HOME/.config/nvim/bundle/
-git clone https://github.com/hrsh7th/nvim-compe.git
+git clone https://github.com/hrsh7th/cmp-nvim-lsp.git
+git clone https://github.com/hrsh7th/cmp-buffer.git
+git clone https://github.com/hrsh7th/cmp-path.git
+git clone https://github.com/hrsh7th/nvim-cmp.git
 git clone https://github.com/nvim-lua/plenary.nvim.git
 git clone https://github.com/neovim/nvim-lspconfig.git
 git clone https://github.com/Julian/lean.nvim.git
@@ -64,13 +71,6 @@ git clone https://github.com/Julian/lean.nvim.git
 Create a new file, `~/.config/neovim/plugin/lean.lua`, whose contents are:
 
 ```lua
--- Required for nvim-compe to work.
--- Note that nvim-compe is deprecated and replaced by a newer plugin
--- https://github.com/hrsh7th/nvim-compe#warning
--- For the minute, it will still work fine, but in the future this
--- example will be updated to show how to use the replacement plugin.
-vim.opt.completeopt = { 'menuone', 'noselect' }
-
 -- Always show sign column.
 -- The sign column is used by the LSP support to show diagnostics
 -- (the E, W, etc. characters on the side)
@@ -79,17 +79,22 @@ vim.opt.completeopt = { 'menuone', 'noselect' }
 -- which means the buffer will constantly jump right and left.
 vim.opt.signcolumn = "yes:1"
 
--- Enable nvim-compe, with 3 completion sources, including LSP
-require'compe'.setup{
-  autocomplete = false,
-  source = {
-    nvim_lsp = { priority = 99 },
-    nvim_lua = { priority = 99 },
-    path = { priority = 99 },
-  }
+-- Enable nvim-cmp, with 3 completion sources, including LSP
+require'cmp'.setup{
+    mapping = cmp.mapping.preset.insert({
+      ['<C-b>'] = cmp.mapping.scroll_docs(-4),
+      ['<C-f>'] = cmp.mapping.scroll_docs(4),
+      ['<C-Space>'] = cmp.mapping.complete(),
+      ['<C-e>'] = cmp.mapping.abort(),
+      ['<CR>'] = cmp.mapping.confirm({ select = true }),
+    }),
+    sources = cmp.config.sources({
+      { name = 'nvim_lsp' }, {
+      { name = 'buffer' },
+    })
 }
--- If you wish to use Tab to complete, include here the code found at:
--- https://github.com/hrsh7th/nvim-compe#how-to-use-tab-to-navigate-completion-menu
+-- You may want to reference the nvim-cmp documentation for further
+-- configuration of completion: https://github.com/hrsh7th/nvim-cmp#recommended-configuration
 
 -- Configure the language server:
 
@@ -98,19 +103,12 @@ require'compe'.setup{
 -- The below is just a simple initial set of mappings which will be bound
 -- within Lean files.
 local function on_attach(_, bufnr)
-    local function buf_set_option(...) vim.api.nvim_buf_set_option(bufnr, ...) end
-    local function cmd(mode, key, cmd)
-      vim.api.nvim_buf_set_keymap(
-        bufnr,
-        mode,
-        key,
-        '<cmd>lua ' .. cmd .. '<CR>',
-        {noremap = true}
-      )
+    local function cmd(mode, lhs, rhs)
+      vim.keymap.set(mode, lhs, rhs, { noremap = true, buffer = true })
     end
 
     -- Autocomplete using the Lean language server
-    buf_set_option('omnifunc', 'v:lua.vim.lsp.omnifunc')
+    vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
 
     -- gd in normal mode will jump to definition
     cmd('n', 'gd', 'vim.lsp.buf.definition()')
@@ -148,16 +146,6 @@ vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
   }
 )
 ```
-
-<!--
-Create a second file, `~/.config/nvim/after/ftplugin/lean3.lua` containing specific settings
-for Lean files. You may for instance want to set:
-
-```
--- Always show the orange bars column for progress
-vim.opt_local.signcolumn = "yes"
-```
--->
 
 ## Further Resources
 
