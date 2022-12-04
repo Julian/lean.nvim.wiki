@@ -86,3 +86,41 @@ If you do so in an `autocmd`, specifically on `VimResized` events, you can move 
 ```lua
 vim.api.nvim_create_autocmd('VimResized', { callback = require('lean.infoview').reposition })
 ```
+
+## Semantic Highlighting
+
+If you have enabled semantic highlighting (either once support is merged into neovim itself, or else via [a plugin](https://github.com/theHamsta/nvim-semantic-tokens)), you can map various token types to either your colorscheme or other highlight groups.
+
+For example, putting the below in a file such as `~/.config/nvim/after/syntax/lean.lua` will map these groups into equivalent tree-sitter highlighting groups, which should produce reasonable colors as a starting point:
+
+```lua
+-- See https://github.com/theHamsta/nvim-semantic-tokens/blob/master/doc/nvim-semantic-tokens.txt
+local mappings = {
+  LspKeyword = "@keyword",
+  LspVariable = "@variable",
+  LspNamespace = "@namespace",
+  LspType = "@type",
+  LspClass = "@type.builtin",
+  LspEnum = "@constant",
+  LspInterface = "@type.definition",
+  LspStruct = "@structure",
+  LspTypeParameter = "@type.definition",
+  LspParameter = "@parameter",
+  LspProperty = "@property",
+  LspEnumMember = "@field",
+  LspEvent = "@variable",
+  LspFunction = "@function",
+  LspMethod = "@method",
+  LspMacro = "@macro",
+  LspModifier = "@keyword.function",
+  LspComment = "@comment",
+  LspString = "@string",
+  LspNumber = "@number",
+  LspRegexp = "@string.special",
+  LspOperator = "@operator",
+}
+
+for from, to in pairs(mappings) do
+  vim.cmd.highlight('link ' .. from .. ' ' .. to)
+end
+```
