@@ -124,3 +124,29 @@ for from, to in pairs(mappings) do
   vim.cmd.highlight('link ' .. from .. ' ' .. to)
 end
 ```
+
+## Session Saving                       
+If you want to save your nvim session to disk to recover upon re-opening nvim, you need to be careful to avoid saving the infoview windows/buffers as part of that session data, as these are handled by the plugin, and doing so will result in extraneous windows being opened when you load the session.                            
+                                                     
+The builtin `:mksession` command with its `'sessionoptions'` unfortunately doesn't seem to provide the ability to filter out such buffers/windows (at least, I wasn't able to figure it out). For that reason, I recommend making use of the [resession.nvim](https://github.com/stevearc/resession.nvim) plugin, and configuring it like so:
+                                                     
+```lua
+local resession = require('resession')
+resession.setup({
+  buf_filter = function(bufnr)
+    -- filter out infoview windows that start with "lean:" (if you have an existing filter condition then "and" this onto that)
+    return not vim.startswith(vim.api.nvim_buf_get_name(bufnr), "lean:")
+  end,                                                                                                                                         
+  -- good to periodically save your sessions for the time being since this plugin tends to freeze while editing Lean 4 files :(                                                                                                             
+  -- (you have to initially save your session to activate this)                                                                                
+  autosave = {
+    enabled = true,
+    interval = 60,
+    notify = false,
+  },
+})
+
+vim.keymap.set('n', '<leader>sss', resession.save)
+vim.keymap.set('n', '<leader>ssl', resession.load)
+vim.keymap.set('n', '<leader>ssd', resession.delete)
+```
