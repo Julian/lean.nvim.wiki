@@ -138,7 +138,7 @@ resession.setup({
     return not vim.startswith(vim.api.nvim_buf_get_name(bufnr), "lean:")
   end,                                                                                                                                         
   -- good to periodically save your sessions for the time being since this plugin tends to freeze while editing Lean 4 files :(                                                                                                             
-  -- (you have to initially save your session to activate this)                                                                                
+  -- (you have to initially save/load your session to activate this)                                                                                
   autosave = {
     enabled = true,
     interval = 60,
