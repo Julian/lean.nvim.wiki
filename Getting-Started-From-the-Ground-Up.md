@@ -1,3 +1,7 @@
+<!-- TODO:
+    Provide a setup using lazy.nvim (https://github.com/LazyVim/LazyVim)
+ -->
+
 If whilst getting started with `lean.nvim` you don't already have a preferred `neovim` setup that includes things like (auto)completion and language server interaction, you may find a complete (but minimalistic) example helpful. Below is such an example which should give you enough to get started (or take and modify).
 
 ## Install `neovim`
