@@ -1,7 +1,3 @@
-<!-- TODO:
-    Provide a setup using lazy.nvim (https://github.com/LazyVim/LazyVim)
- -->
-
 If whilst getting started with `lean.nvim` you don't already have a preferred `neovim` setup that includes things like (auto)completion and language server interaction, you may find a complete (but minimalistic) example helpful. Below is such an example which should give you enough to get started (or take and modify).
 
 ## Install `neovim`
@@ -31,6 +27,11 @@ to do so globally.
 
 ## Install `lean.nvim` and its dependencies
 
+
+<!-- TODO:
+    Provide a setup using lazy.nvim (https://github.com/LazyVim/LazyVim) and make it the recommended one.
+ -->
+
 If you do not already use a plugin manager for `neovim`, download [vim-plug following its installation instructions](https://github.com/junegunn/vim-plug#neovim). The correct configuration path for `neovim` is likely `~/.config/nvim/init.vim` on your system, so add:
 
 ```vim
@@ -47,10 +48,6 @@ call plug#end()
 ```
 
 to your `~/.config/nvim/init.vim` following the [vim-plug example](https://github.com/junegunn/vim-plug#example).
-
-### For packer.nvim
-
-TODO
 
 ### For Pathogen
 
