@@ -1,4 +1,4 @@
-Welcome to the lean.nvim wiki!
+# `lean.nvim`
 
 You can find some additional tips and tricks *beyond* simply setting up `lean.nvim` itself on the [Configuring & Extending page](../Configuring-&-Extending).
 
