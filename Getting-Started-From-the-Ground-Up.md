@@ -128,7 +128,7 @@ local function on_attach(_, bufnr)
     -- <leader>q will load all errors in the current lean file into the location list
     -- (and then will open the location list)
     -- see :h location-list if you don't generally use it in other vim contexts
-    cmd('n', '<leader>q', vim.diagnostic.set_loclist)
+    cmd('n', '<leader>q', vim.diagnostic.setloclist)
 end
 
 -- Enable lean.nvim, and enable abbreviations and mappings
