@@ -150,3 +150,11 @@ vim.keymap.set('n', '<leader>sss', resession.save)
 vim.keymap.set('n', '<leader>ssl', resession.load)
 vim.keymap.set('n', '<leader>ssd', resession.delete)
 ```
+
+## Loogle integration
+If [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) is installed you can run `:Telescope loogle`
+to use https://loogle.lean-lang.org from within your editor:
+![image](https://github.com/Julian/lean.nvim/assets/33270164/5b1d5650-ac99-43b1-9d4a-47d9660617d7)
+![image](https://github.com/Julian/lean.nvim/assets/33270164/99b86dac-5a02-43ce-ba92-b13cbe482ff1)
+Pressing enter is going to insert the name of the theorem or definition you are hovering on at the current
+position of your cursor.
