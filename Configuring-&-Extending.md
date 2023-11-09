@@ -89,41 +89,33 @@ vim.api.nvim_create_autocmd('VimResized', { callback = require('lean.infoview').
 
 ## Semantic Highlighting
 
-If you have enabled semantic highlighting (either once support is merged into neovim itself, or else via [a plugin](https://github.com/theHamsta/nvim-semantic-tokens)), you can map various token types to either your colorscheme or other highlight groups.
+Lean and Neovim have joint support for semantic highlighting.
+This means the Lean server can tell Neovim information about what things you see in your Lean files represent, allowing for better syntax highlighting.
 
-For example, putting the below in a file such as `~/.config/nvim/after/syntax/lean.lua` will map these groups into equivalent tree-sitter highlighting groups, which should produce reasonable colors as a starting point:
+You can find brief information on semantic highlighting in the [Lean Manual](https://lean-lang.org/lean4/doc/semantic_highlighting.html) some of which is VSCode-specific (but some which is not).
+
+In particular, you can tweak similar settings in Neovim if you do not find that variables, particularly `autoImplicit` ones, are well differentiated from "real" terms.
+
+You can use e.g. `vim.print(vim.lsp.semantic_highlighting.get_at_pos())` to see what semantic highlighting tokens the Lean server has sent for whatever is under your cursor.
+
+You also should look at your own chosen Neovim theme to decide which highlight groups, if any, are ones you want to link highlights *to* -- in other words, if your theme has a `Variable` highlight group, you may want to link `@lsp.type.variable` to this group, making them the same color.
+
+You likely will not need to map *all* of the LSP highlight groups, as Neovim maps many LSP groups to things your theme will likely color correctly by default, but it will depend on the theme.
+See `:h lsp-semantic-highlight` for a list of available groups, and the default mapping to other highlight groups.
+
+To parallel what's in the Lean documentation, putting the below in a file such as `~/.config/nvim/after/syntax/lean.lua` will map Lean variables to the `Identifier` highlight group (which should make them a different color than other terms):
 
 ```lua
--- See https://github.com/theHamsta/nvim-semantic-tokens/blob/master/doc/nvim-semantic-tokens.txt
 local mappings = {
-  LspKeyword = "@keyword",
-  LspVariable = "@variable",
-  LspNamespace = "@namespace",
-  LspType = "@type",
-  LspClass = "@type.builtin",
-  LspEnum = "@constant",
-  LspInterface = "@type.definition",
-  LspStruct = "@structure",
-  LspTypeParameter = "@type.definition",
-  LspParameter = "@parameter",
-  LspProperty = "@property",
-  LspEnumMember = "@field",
-  LspEvent = "@variable",
-  LspFunction = "@function",
-  LspMethod = "@method",
-  LspMacro = "@macro",
-  LspModifier = "@keyword.function",
-  LspComment = "@comment",
-  LspString = "@string",
-  LspNumber = "@number",
-  LspRegexp = "@string.special",
-  LspOperator = "@operator",
+  ['@lsp.type.variable'] = 'Identifier',
 }
 
 for from, to in pairs(mappings) do
   vim.cmd.highlight('link ' .. from .. ' ' .. to)
 end
 ```
+
+Feel free to add additional entries to the above if you notice other mis-highlighted syntax using your own theme.
 
 ## Session Saving                       
 If you want to save your nvim session to disk to recover upon re-opening nvim, you need to be careful to avoid saving the infoview windows/buffers as part of that session data, as these are handled by the plugin, and doing so will result in extraneous windows being opened when you load the session.                            
