@@ -68,20 +68,26 @@ which you can put in your configuration.
 The below configuration for [nvim-lint](https://github.com/mfussenegger/nvim-lint):
 
 ```lua
-local lint = require('lint')
+      local lint = require('lint')
 
-lint.linters.mathlib = {
-  cmd = 'scripts/lint-style.py',
-  stdin = false,
-  stream = 'stdout',
-  ignore_exitcode = true,
-  parser = require('lint.parser').from_errorformat('::%trror file=%f\\,line=%l\\,code=ERR_%[A-Z]%\\+::ERR_%[A-Z]\\*:%m'),
-}
+      lint.linters.mathlib4 = {
+        name = 'mathlib',
+        cmd = 'scripts/lint-style.py',
+        stdin = false,
+        stream = 'stdout',
+        ignore_exitcode = true,
+        parser = require('lint.parser').from_pattern(
+          '::(%l+) file=([^:]+),line=(%d+),code=ERR_(%w+)::[^ ]+ ERR_%w+: (.+)',
+          { 'severity', 'file', 'lnum', 'code', 'message' }
+        ),
+      }
 
-lint.linters_by_ft = { lean3 = {'mathlib'} }
+      lint.linters_by_ft = {
+        lean = { 'mathlib4' },
+      }
 ```
 
-should work for showing [`mathlib` style lint](https://github.com/leanprover-community/mathlib/blob/master/scripts/lint-style.py) errors inline:
+should work for showing [`mathlib` style lint](https://github.com/leanprover-community/mathlib4/blob/f67cc8126f11a15d2451b03dcce349d642008e9f/scripts/lint-style.sh) errors inline:
 
 ![linting](https://user-images.githubusercontent.com/329822/128485044-b2e0c740-0c8a-45ce-99dc-0c32bc0c6a9e.png)
 
