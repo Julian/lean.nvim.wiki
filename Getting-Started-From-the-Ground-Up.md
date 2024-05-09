@@ -15,16 +15,6 @@ brew install --HEAD neovim
 
 to install the latest version.
 
-## Install `lean-language-server` (only required for Lean 3)
-
-Install `node` and `npm` from your operating system's package manager, and use `npm` to install `lean-language-server` by running:
-
-```sh
-npm install -g lean-language-server
-```
-
-to do so globally.
-
 ## Install `lean.nvim` and its dependencies
 
 
