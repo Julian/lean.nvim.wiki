@@ -2,6 +2,39 @@ This page collects a number of additional links or snippets which may be helpful
 
 Feel free to add your own, or add links to your dotfiles.
 
+## Generally Useful `neovim` Functionality
+
+`neovim` of course has a large amount of non-Lean specific functionality whose use may not be familiar to all.
+Here are some examples of functionality you may want to be aware of, along with how you might use it in your Lean workflow:
+
+### Window Styling
+
+It can be hard to see the contents of floating windows (such as those shown when hitting `K` to hover over something) without window borders.
+If you prefer having them (which is recommended) you want to set:
+
+```lua
+vim.lsp.handlers['textDocument/hover'] = vim.lsp.with(vim.lsp.handlers.hover, { border = "single" })
+```
+
+once *globally* somewhere in your neovim configuration, which will apply it to all languages.
+
+There is a similar option for diagnostic floating windows which is set via e.g.:
+
+```lua
+vim.diagnostic.config{ severity_sort = true, float = { border = 'rounded' } }
+```
+
+### Navigating Definitions
+
+When jumping back and forth to view definitions of Lean declarations (via `gd`) you should be aware of a few built-in features:
+
+* Hit `<C-w>]` to open definitions in a split instead of in the current buffer (see `:h CTRL-W_]` for further details)
+* You also may be interested in a plugin which opens them in floating windows, such as [rmagatti/goto-preview](https://github.com/rmagatti/goto-preview), or to do so inline in your own configuration. See [here](https://github.com/Julian/dotfiles/blob/fa820bc5ffaa2130d8f96f310578a29510434163/.config/nvim/lua/plugins/lsp.lua#L1-L13) for an example.
+
+The jumplist (`:h jumplist`) is also very much your friend!
+Neovim keeps a record each time you "jump" the cursor, and going to a definition is a jump.
+What this means in practice is that after you hit `gd`, you can use `<C-o>` to jump back to where you were previously!
+
 ## Preventing the Progress Bars from Horizontally Shifting Your File
 
 By default, (neo)vim will automatically show and hide the "sign column", which is where `lean.nvim` shows progress information (in highly technical terms, "orange bars").
