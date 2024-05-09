@@ -24,6 +24,12 @@ There is a similar option for diagnostic floating windows which is set via e.g.:
 vim.diagnostic.config{ severity_sort = true, float = { border = 'rounded' } }
 ```
 
+### Navigating Diagnostics
+
+You will often want to move forward (or back) to the nearest error or warnings in your files.
+The mechanism for doing so is `vim.diagnostic.goto_next()` (respectively `vim.diagnostic.goto_prev()`).
+See the help for further details, though if you want a slightly cleverer improvement, you can find an example of how to combine jumping to the next diagnostic with opening a float *only* if the virtual text doesn't already show you the full error [here](https://github.com/Julian/dotfiles/blob/fa820bc5ffaa2130d8f96f310578a29510434163/.config/nvim/init.lua#L354-L367).
+
 ### Navigating Definitions
 
 When jumping back and forth to view definitions of Lean declarations (via `gd`) you should be aware of a few built-in features:
