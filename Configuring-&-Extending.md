@@ -97,39 +97,6 @@ should work for showing [`mathlib` style lint](https://github.com/leanprover-com
 
 [![asciicast](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF.svg)](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF)
 
-
-## Passing Arguments to the `lean` Server (e.g. timeout & memory settings)
-
-If you have a configuration file for lean.nvim like `~/.config/nvim/plugin/lean.lua` (as described in [these getting started instructions](https://github.com/Julian/lean.nvim/wiki/Getting-Started)), you can have nvim pass arguments to the lean server on startup. This can be used to set lean options like timeout and memory.
-
-In that file, find the block like 
-```lua
-require('lean').setup{
-   ... = ...,
-}
-```
-and add a field `cmd` to the value for `lsp3` (or `lsp`) like so:
-```lua
-require('lean').setup{
-  -- whatever other options you set
-  lsp3 = {
-    cmd = { 'lean-language-server', '--stdio', '--', '-M', '4096', '-T', '3000000' },
-    -- on_attach = on_attach or whatever else you set here
-  },
-}
-```
-resulting in e.g.
-```lua
-require('lean').setup{
-    abbreviations = { builtin = true },
-    lsp = { on_attach = on_attach },
-    lsp3 = { on_attach = on_attach,
-             cmd = { 'lean-language-server', '--stdio', '--', '-M', '4096', '-T', '3000000' },
-             },
-    mappings = true,
-}
-```
-
 ## Automatically Moving the Infoview on Screen Resize
 
 You can use the `infoview.reposition` function to move an infoview window to where it "belongs".
