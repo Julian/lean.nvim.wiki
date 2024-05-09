@@ -41,6 +41,14 @@ The jumplist (`:h jumplist`) is also very much your friend!
 Neovim keeps a record each time you "jump" the cursor, and going to a definition is a jump.
 What this means in practice is that after you hit `gd`, you can use `<C-o>` to jump back to where you were previously!
 
+### Navigating Between Files in a Project
+
+A fuzzy finder is arguably completely indispensable for modern editing with neovim.
+It allows you to type subsections of "thing"s and "act" on the result.
+Most simply, the "things" are often paths, and "acting" is "jumping to the file" -- so one can type something as short as `alrinba<enter>` and immediately jump to `Mathlib/Algebra/Ring/Basic.lean`.
+
+[Telescope](https://github.com/nvim-telescope/telescope.nvim) is the most commonly used fuzzy finder for neovim at this point, so you're highly encouraged to use it.
+
 ## Preventing the Progress Bars from Horizontally Shifting Your File
 
 By default, (neo)vim will automatically show and hide the "sign column", which is where `lean.nvim` shows progress information (in highly technical terms, "orange bars").
