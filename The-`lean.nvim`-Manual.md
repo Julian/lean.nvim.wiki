@@ -1,5 +1,3 @@
-# The `lean.nvim` Manual
-
 `lean.nvim`'s goal is to provide a full-featured experience using Lean and to enable combining this experience with the wider ecosystem of Neovim plugins.
 Many of us already use Neovim across other programming languages, and hope to carry over what we are familiar with when using Lean.
 
