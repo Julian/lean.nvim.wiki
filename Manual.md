@@ -4,13 +4,17 @@
 Many of us already use Neovim across other programming languages, and hope to carry over what we are familiar with when using Lean.
 
 The experience using `lean.nvim` isn't quite the same as it is using VSCode.
-While there certainly isn't any desire to make things intentionally obtuse, `lean.nvim` *does* expect that you dig a bit deeper into it in order to customize, configure or extend it.
+Besides fundamental differences in the editors (notably VSCode essentially embedding a full browser, which Lean widgets are free to rely on), `lean.nvim` also differs a bit in how fully polished it can feel.
 
 This is due to all three of:
 
   * neovim plugins generally favoring programmatic configuration over graphical elements more typical in graphical IDEs
-  * `lean.nvim` assuming you're generally familiar with neovim itself outside of Lean
+  * `lean.nvim` assuming you're generally familiar with Neovim functionality *outside* of use with Lean
   * `lean.nvim` being a hobby project
+
+While there is certainly no desire to make things obtuse, `lean.nvim` may require a bit more digging in order to make it work how you like.
+If you are familiar with other Neovim plugins, this should be nothing terribly out of the ordinary.
+If you aren't, this manual may help point you towards some of what you may want to know.
 
 `lean.nvim` also leaves a bit more room for user customization, rather than presuming a fully standard setup across all users.
 This is consistent with the idea that Neovim is a bit more like an editor *framework* rather than a fully baked editor.
@@ -22,25 +26,30 @@ In doing so it is a bit more prescriptive; if you are an experienced user, or if
 Please feel free to send feedback or additional questions if there's something you had hoped would be answered here.
 You are also welcome to directly edit this page.
 
+## Installing Lean
 
-## Should I use `lean.nvim`?
+## Configuring `lean.nvim`
 
-## Key Mappings
+## FAQ
 
-## Telescope and Workspace Navigation
+### Should I use `lean.nvim`?
 
-### Ignoring Infoviews
+### Key Mappings
 
-### `olean`s and `ilean`s
+### Telescope and Workspace Navigation
 
-## Language Server Functionality
+#### Ignoring Infoviews
 
-## Handling Lean Restarts & Refreshing Dependencies
+#### `olean`s and `ilean`s
 
-## Configuring End-Of-Line Behavior
+### Language Server Functionality
 
-## Window & Text Widths
+### Handling Lean Restarts & Refreshing Dependencies
 
-## Code Actions
+### Configuring End-Of-Line Behavior
 
-## Jumping Into & Out of the Infoview
+### Window & Text Widths
+
+### Code Actions
+
+### Jumping Into & Out of the Infoview
