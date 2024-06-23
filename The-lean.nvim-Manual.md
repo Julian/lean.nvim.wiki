@@ -32,6 +32,13 @@ You are also welcome to directly edit this page.
 
 ### Should I use `lean.nvim`?
 
+While an unanswerable personal question in general, we certainly hope the answer is yes!
+
+The main thing to be aware of is that `lean.nvim` is a hobby project maintained externally from Lean's core development, whereas the Lean VSCode extension is used by orders of magnitude more people and maintained by the same team developing the language itself.
+
+Nonetheless, `lean.nvim` still has going for it that you are likely already interested or invested in Neovim, which arguably can be nimbler and more powerful of an editor.
+And there definitely are a group of people using it to do productive work in Lean!
+
 ### Key Mappings
 
 ### Telescope and Workspace Navigation
