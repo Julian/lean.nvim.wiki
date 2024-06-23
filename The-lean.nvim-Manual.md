@@ -28,6 +28,15 @@ You are also welcome to directly edit this page.
 
 ## Configuring `lean.nvim`
 
+`lean.nvim` configures two [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
+
+* `lean` for Lean source code files
+* `leaninfo` for Lean infoview windows
+
+For any Neovim filetype, including the above, you can customize the behavior of buffers with the given filetype by adding your customizations to an [`ftplugin` file](https://neovim.io/doc/user/filetype.html#ftplugin-overrule).
+
+For example, if you want to enable [spell checking](https://neovim.io/doc/user/spell.html#spell-quickstart) in Lean buffers, you might add the line `vim.wo.spell = true` to a file you can create at `~/.config/nvim/after/ftplugin/lean.lua`, which will run any time a buffer of type `lean` is opened.
+
 ## FAQ
 
 ### Should I use `lean.nvim`?
