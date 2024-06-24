@@ -21,6 +21,28 @@ For example, if you want to enable [spell checking](https://neovim.io/doc/user/s
 
 ## FAQ
 
+### Key Mappings
+
+### Telescope and Workspace Navigation
+
+#### Ignoring Infoviews
+
+#### `olean`s and `ilean`s
+
+### Language Server Functionality
+
+### Handling Lean Restarts & Refreshing Dependencies
+
+### Configuring End-Of-Line Behavior
+
+### Gitpod (& Mathlib4)
+
+### Window & Text Widths
+
+### Code Actions
+
+### Jumping Into & Out of the Infoview
+
 ### Should I use `lean.nvim`?
 
 While an unanswerable personal question in general, we certainly hope the answer is yes!
@@ -45,23 +67,3 @@ This is consistent with the idea that Neovim is a bit more like an editor *frame
 Users often heavily customize it to fit the way they think.
 
 All the above being said, there definitely are a group of people using `lean.nvim` to do productive work in Lean!
-
-### Key Mappings
-
-### Telescope and Workspace Navigation
-
-#### Ignoring Infoviews
-
-#### `olean`s and `ilean`s
-
-### Language Server Functionality
-
-### Handling Lean Restarts & Refreshing Dependencies
-
-### Configuring End-Of-Line Behavior
-
-### Window & Text Widths
-
-### Code Actions
-
-### Jumping Into & Out of the Infoview
