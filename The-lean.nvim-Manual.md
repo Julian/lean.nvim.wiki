@@ -37,7 +37,31 @@ For example, if you want to enable [spell checking](https://neovim.io/doc/user/s
 
 ### Gitpod (& Mathlib4)
 
+`lean.nvim` can be used in GitPod in a manner somewhat similar to VSCode.
+In particular, you can use `lean.nvim` to [contribute to Mathlib](https://github.com/leanprover-community/mathlib4/?tab=readme-ov-file#contributing).
+
+The Mathlib GitPod support will already install the latest stable release of Neovim for you anytime you open a Mathlib workspace in GitPod by visiting https://gitpod.io/new/#https://github.com/leanprover-community/Mathlib4.
+If your intention is to use `lean.nvim` and not VSCode in any form, you should pick `Terminal` as your desired editor:
+
+![Screenshot 2024-06-26 at 17 00 23](https://github.com/Julian/lean.nvim/assets/329822/c24f5f40-e397-49e7-a042-b9c734c35f4d)
+
+which will immediately drop you into a terminal with Mathlib cloned and where `nvim` will of course open Neovim.
+
+The key additional requirement is to ensure you have your own dotfiles being installed on GitPod workspaces, and that your own dotfiles include a Neovim setup which depends on `lean.nvim`!
+This setting is a GitPod-wide setting, with documentation [here on the GitPod site](https://www.gitpod.io/docs/configure/user-settings/dotfiles).
+Set this setting once to a repository which contains your dotfiles, including a Neovim setup.
+For example, for me (@Julian) I set this to https://github.com/Julian/dotfiles and thereby have these files cloned into every GitPod workspace.
+
 #### Enabling Support in Other Lean Projects
+
+If you are maintaining a project downstream of Mathlib, or if you simply wish to ensure that GitPod support is present for your repository, be sure to install Neovim in your GitPod image.
+
+You can simply copy paste the entire [Mathlib GitPod Dockerfile](https://github.com/leanprover-community/mathlib4/blob/cf35070bb02a05a6405bf8b62238aeacf0583ea0/.docker/gitpod/Dockerfile) or you should at least ensure your own image runs the equivalent of the installation command shown there:
+
+```Dockerfile
+# install neovim (for any lean.nvim user), via tarball since the appimage doesn't work for some reason, and jammy's version is ancient
+RUN curl -s -L https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.tar.gz | tar xzf - && sudo mv nvim-linux64 /opt/nvim
+```
 
 ### Window & Text Widths
 
