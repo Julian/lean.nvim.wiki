@@ -37,6 +37,8 @@ For example, if you want to enable [spell checking](https://neovim.io/doc/user/s
 
 ### Gitpod (& Mathlib4)
 
+#### Enabling Support in Other Lean Projects
+
 ### Window & Text Widths
 
 ### Code Actions
