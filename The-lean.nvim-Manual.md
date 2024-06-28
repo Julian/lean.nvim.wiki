@@ -10,6 +10,8 @@ You are also welcome to directly edit this page.
 
 ## Configuring `lean.nvim`
 
+## Filetypes & Lean File Behavior
+
 `lean.nvim` configures two [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
 
 * `lean` for Lean source code files
@@ -18,6 +20,11 @@ You are also welcome to directly edit this page.
 For any Neovim filetype, including the above, you can customize the behavior of buffers with the given filetype by adding your customizations to an [`ftplugin` file](https://neovim.io/doc/user/filetype.html#ftplugin-overrule).
 
 For example, if you want to enable [spell checking](https://neovim.io/doc/user/spell.html#spell-quickstart) in Lean buffers, you might add the line `vim.wo.spell = true` to a file you can create at `~/.config/nvim/after/ftplugin/lean.lua`, which will run any time a buffer of type `lean` is opened.
+
+### Configuring End-Of-Line Behavior
+
+Neovim will set [`endofline`](https://neovim.io/doc/user/options.html#'endofline') by default, ensuring that files always end with a line terminator.
+You generally shouldn't modify this setting, particularly if you are contributing to Mathlib, which [ensures that VSCode has the behavior Neovim has by default in this manner](https://github.com/leanprover-community/mathlib4/blob/6c7310ca89838d20ba6f0fb3c6a6091ff46d5d4c/.vscode/settings.json#L8).
 
 ## FAQ
 
@@ -32,8 +39,6 @@ For example, if you want to enable [spell checking](https://neovim.io/doc/user/s
 ### Language Server Functionality
 
 ### Handling Lean Restarts & Refreshing Dependencies
-
-### Configuring End-Of-Line Behavior
 
 ### Gitpod (& Mathlib4)
 
