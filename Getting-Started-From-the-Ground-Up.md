@@ -2,18 +2,20 @@ If whilst getting started with `lean.nvim` you don't already have a preferred `n
 
 ## Install `neovim`
 
-Install a recent neovim (one newer than 0.9.x, or a nightly).
+Install a recent neovim (one newer than 0.10.x, or a nightly).
 
-On Linux, do so from [the neovim releases page](https://github.com/neovim/neovim/releases).
-Ensure you put it somewhere on your shell's `PATH`, and that it is executable.
+On Linux, if your distribution's package manager ships this version, install it from there.
+Otherwise, do so from [the neovim releases page](https://github.com/neovim/neovim/releases).
+Ensure if you download it from the releases page that you put it somewhere on your shell's `PATH`, and that it is executable.
 
-On macOS, the best way to do so is instead [via Homebrew](https://brew.sh/). Once you have it installed, run:
+On macOS, the best way to do so is instead [via Homebrew](https://brew.sh/), which will definitely give you a new enough version.
+After installing Homebrew, in a terminal, run:
 
+```sh
+brew install neovim
 ```
-brew install --HEAD neovim
-```
 
-to install the latest version.
+to install the stable version.
 
 ## Install `lean.nvim` and its dependencies
 
