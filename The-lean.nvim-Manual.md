@@ -8,6 +8,9 @@ You are also welcome to directly edit this page.
 
 ## Installing Lean
 
+`lean.nvim` does not (currently) assist in installing Lean itself.
+You should proceed with installing [Lean's version manager `elan`](https://github.com/leanprover/elan?tab=readme-ov-file#installation) or proceed with installation via [the community-built installation script for your operating system](https://leanprover-community.github.io/get_started.html).
+
 ## Configuring `lean.nvim`
 
 ## Filetypes & Lean File Behavior
