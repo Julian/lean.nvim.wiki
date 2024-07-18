@@ -30,8 +30,6 @@ For example, if you want to enable [spell checking](https://neovim.io/doc/user/s
 Neovim will set [`endofline`](https://neovim.io/doc/user/options.html#'endofline') by default, ensuring that files always end with a line terminator.
 You generally shouldn't modify this setting, particularly if you are contributing to Mathlib, which [ensures that VSCode has the behavior Neovim has by default in this manner](https://github.com/leanprover-community/mathlib4/blob/6c7310ca89838d20ba6f0fb3c6a6091ff46d5d4c/.vscode/settings.json#L8).
 
-## FAQ
-
 ### Key Mappings
 
 ### Telescope and Workspace Navigation
@@ -78,6 +76,8 @@ RUN curl -s -L https://github.com/neovim/neovim/releases/download/stable/nvim-li
 
 ### Jumping Into & Out of the Infoview
 
+## FAQ
+
 ### Should I use `lean.nvim`?
 
 While an unanswerable personal question in general, we certainly hope the answer is yes!
@@ -102,3 +102,5 @@ This is consistent with the idea that Neovim is a bit more like an editor *frame
 Users often heavily customize it to fit the way they think.
 
 All the above being said, there definitely are a group of people using `lean.nvim` to do productive work in Lean!
+
+### What versions of `neovim` and / or Lean are supported by `lean.nvim`?
