@@ -74,6 +74,24 @@ RUN curl -s -L https://github.com/neovim/neovim/releases/download/stable/nvim-li
 
 ### Code Actions
 
+Lean will often send back *code actions*, which are small activatable editing operations that can be triggered to insert or change some text in your Lean file[^1].
+
+Examples of tactics which often suggest code action are the `?` family of tactics, (`simp?`, `exact?`, `rw?`, etc.) which suggest a replacement for themselves (and the code action will perform the replacement):
+
+https://github.com/user-attachments/assets/d49dd472-1859-47f6-8cd1-dd9567f8bfb4
+
+This functionality isn't specific to Lean as a language, it works across any language server which sends code actions, so `lean.nvim` does not specifically interact or modify any functionality on your behalf here.
+The relevant neovim function is called [`vim.lsp.buf.code_action`](https://neovim.io/doc/user/lsp.html#vim.lsp.buf.code_action()).
+
+So, how do you use it? The upcoming Neovim v0.11 will add default key mappings for this function (and a few others).
+Specifically, the mapping is likely to be `gra` (see https://github.com/neovim/neovim/pull/28650).
+If however you're not on a nightly version of neovim, or even if you are but dislike the default mapping, you should create your own mapping which simply calls this function.
+Mine (@Julian)'s for instance is bound to [`<leader>a` in normal mode and `<C-a>` in insert mode](https://github.com/Julian/dotfiles/blob/7e3835590b248c55231a971b81bc0e72c2b2e5cb/.config/nvim/lua/plugins/lsp.lua#L62-L65).
+
+You might also be interested in using the [actions-preview.nvim plugin](https://github.com/aznhe21/actions-preview.nvim) which can show a preview of what the code action will change before you have necessarily decided on one.
+
+[^1]: In VSCode these show up as yellow lightbulbs. If you are a fan of having visual indicators when code actions are available, you can mirror the VSCode functionality with [nvim-lightbulb](https://github.com/kosayoda/nvim-lightbulb).
+
 ### Jumping Into & Out of the Infoview
 
 ## FAQ
