@@ -2,19 +2,24 @@
 Many of us already use Neovim across other programming languages, and hope to carry over what we are familiar with when using Lean.
 
 Inspired somewhat by the [VSCode Manual](https://raw.githubusercontent.com/leanprover/vscode-lean4/master/vscode-lean4/manual/manual.md), this page attempts to collect a number of these tips.
-In doing so it is a bit more prescriptive; if you are an experienced user, or if you have strong personal preference, you certainly may ignore portions below, but if you aren't, you might find what's here useful to alert you to functionality you might be interested in regardless of how specific it is to Lean.
-Please feel free to send feedback or additional questions if there's something you had hoped would be answered here.
-You are also welcome to directly edit this page.
+In doing so it is a bit more prescriptive; if you are an experienced user with strong personal preferences, you certainly may ignore portions below, but if you aren't, you might find what's here useful regardless of whether it is Lean-specific or not.
+Please feel free to send feedback or additional questions if there's something you had hoped would be answered here, or to simply edit the page!
 
-## Installing Lean
+# Installation
+
+## Neovim
+
+## Lean
 
 `lean.nvim` does not (currently) assist in installing Lean itself.
 
 You should proceed with installing [Lean's version manager `elan`](https://github.com/leanprover/elan?tab=readme-ov-file#installation) or proceed with installation via [the community-built installation script for your operating system](https://leanprover-community.github.io/get_started.html).
 
-## Configuring `lean.nvim`
+## Plugin Managers & `lean.nvim`
 
-## Filetypes & Lean File Behavior
+# Configuring `lean.nvim`
+
+# Filetypes & Lean File Behavior
 
 `lean.nvim` configures two [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
 
@@ -25,24 +30,24 @@ For any Neovim filetype, including the above, you can customize the behavior of 
 
 For example, if you want to enable [spell checking](https://neovim.io/doc/user/spell.html#spell-quickstart) in Lean buffers, you might add the line `vim.wo.spell = true` to a file you can create at `~/.config/nvim/after/ftplugin/lean.lua`, which will run any time a buffer of type `lean` is opened.
 
-### Configuring End-Of-Line Behavior
+## Configuring End-Of-Line Behavior
 
 Neovim will set [`endofline`](https://neovim.io/doc/user/options.html#'endofline') by default, ensuring that files always end with a line terminator.
 You generally shouldn't modify this setting, particularly if you are contributing to Mathlib, which [ensures that VSCode has the behavior Neovim has by default in this manner](https://github.com/leanprover-community/mathlib4/blob/6c7310ca89838d20ba6f0fb3c6a6091ff46d5d4c/.vscode/settings.json#L8).
 
-### Key Mappings
+## Key Mappings
 
-### Telescope and Workspace Navigation
+## Telescope and Workspace Navigation
 
-#### Ignoring Infoviews
+### Ignoring Infoviews
 
-#### `olean`s and `ilean`s
+### `olean`s and `ilean`s
 
-### Language Server Functionality
+## Language Server Functionality
 
-### Handling Lean Restarts & Refreshing Dependencies
+## Handling Lean Restarts & Refreshing Dependencies
 
-### Gitpod (& Mathlib4)
+## Gitpod (& Mathlib4)
 
 `lean.nvim` can be used in GitPod in a manner somewhat similar to VSCode.
 In particular, you can use `lean.nvim` to [contribute to Mathlib](https://github.com/leanprover-community/mathlib4/?tab=readme-ov-file#contributing).
@@ -59,7 +64,7 @@ This setting is a GitPod-wide setting, with documentation [here on the GitPod si
 Set this setting once to a repository which contains your dotfiles, including a Neovim setup.
 For example, for me (@Julian) I set this to https://github.com/Julian/dotfiles and thereby have these files cloned into every GitPod workspace.
 
-#### Enabling Support in Other Lean Projects
+### Enabling Support in Other Lean Projects
 
 If you are maintaining a project downstream of Mathlib, or if you simply wish to ensure that GitPod support is present for your repository, be sure to install Neovim in your GitPod image.
 
@@ -70,9 +75,9 @@ You can simply copy paste the entire [Mathlib GitPod Dockerfile](https://github.
 RUN curl -s -L https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.tar.gz | tar xzf - && sudo mv nvim-linux64 /opt/nvim
 ```
 
-### Window & Text Widths
+## Window & Text Widths
 
-### Code Actions
+## Code Actions
 
 Lean will often send back *code actions*, which are small activatable editing operations that can be triggered to insert or change some text in your Lean file[^1].
 
@@ -92,11 +97,11 @@ You might also be interested in using the [actions-preview.nvim plugin](https://
 
 Furthermore, in VSCode these show up as visually indicated yellow lightbulbs. If you are a fan of these indicators you can mirror the VSCode functionality with [nvim-lightbulb](https://github.com/kosayoda/nvim-lightbulb).
 
-### Jumping Into & Out of the Infoview
+## Jumping Into & Out of the Infoview
 
-## FAQ
+# FAQ
 
-### Should I use `lean.nvim`?
+## Should I use `lean.nvim`?
 
 While an unanswerable personal question in general, we certainly hope the answer is yes!
 
@@ -121,4 +126,4 @@ Users often heavily customize it to fit the way they think.
 
 All the above being said, there definitely are a group of people using `lean.nvim` to do productive work in Lean!
 
-### What versions of `neovim` and / or Lean are supported by `lean.nvim`?
+## What versions of `neovim` and / or Lean are supported by `lean.nvim`?
