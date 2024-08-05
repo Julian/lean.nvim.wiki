@@ -104,10 +104,9 @@ local function on_attach(_, bufnr)
     -- Autocomplete using the Lean language server
     vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
 
-    -- gd in normal mode will jump to definition
-    cmd('n', 'gd', vim.lsp.buf.definition)
-    -- K in normal mode will show the definition of what's under the cursor
-    cmd('n', 'K', vim.lsp.buf.hover)
+    -- Support for triggering code actions (e.g. "Try this:" suggestions from `simp?`)
+    cmd('n', '<leader>a', vim.lsp.buf.code_action)
+    cmd('i', '<C-a>', vim.lsp.buf.code_action)
 
     -- <leader>n will jump to the next Lean line with a diagnostic message on it
     -- <leader>N will jump backwards
@@ -125,9 +124,7 @@ end
 
 -- Enable lean.nvim, and enable abbreviations and mappings
 require('lean').setup{
-    abbreviations = { builtin = true },
     lsp = { on_attach = on_attach },
-    lsp3 = { on_attach = on_attach },
     mappings = true,
 }
 
