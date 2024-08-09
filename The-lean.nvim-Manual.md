@@ -17,6 +17,12 @@ You should proceed with installing [Lean's version manager `elan`](https://githu
 
 ## Plugin Managers & `lean.nvim`
 
+There are various plugin managers for Neovim, and every few years someone invents a new one and many people move to it for one reason or another. Neovim in fact ships with a [small package manager](https://neovim.io/doc/user/repeat.html#packages) which is based on the historically popular [pathogen.vim](https://github.com/tpope/vim-pathogen) and which is enough for some users. Other examples are [pckr.nvim](https://github.com/lewis6991/pckr.nvim) or [vim-plug](https://github.com/junegunn/vim-plug).
+
+In general, `lean.nvim` should work with any of them, as after all any plugin manager ultimately works by modifying neovim's [`runtimepath`](https://neovim.io/doc/user/options.html#'runtimepath') in the same way.
+
+If you have no preference, [`lazy.nvim`](https://github.com/folke/lazy.nvim) is well designed, fast, reasonably simple to configure, well documented and has a responsive maintainer. It's what I (@Julian) currently use.
+
 # Configuring `lean.nvim`
 
 # Filetypes & Lean File Behavior
