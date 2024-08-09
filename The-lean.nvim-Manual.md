@@ -23,6 +23,18 @@ In general, `lean.nvim` should work with any of them, as after all any plugin ma
 
 If you have no preference, [`lazy.nvim`](https://github.com/folke/lazy.nvim) is well designed, fast, reasonably simple to configure, well documented and has a responsive maintainer. It's what I (@Julian) currently use.
 
+## Distributions of Neovim
+
+Separate from a plugin manager is a *distribution* of Neovim, which will typically package up some opinionated way of laying out configuration along with tweaks to the editor defaults and most often a recommended set of third party plugins.
+
+Here, there are two philosophies. Using a distribution (of neovim or any piece of complex software) is attractive to those getting started because they get you up and running quickly, because they generally save upfront time in figuring out the basics of a configuration layout, and because they often come with lots of additional functionality which you would anyways be looking for.
+
+The *dis*advantage is that distributions often contain lots of things you *won't* use, and worse, make debugging much harder as they change default behavior in a way that often leads to "how do I make Neovim stop doing XYZ" when in fact Neovim does not do XYZ by default in the first place.
+
+If you want opinionated advice, I (@Julian) would recommend you perhaps copy the layout of a distribution, but not actually install any additional plugins until/unless you find one which solves a real problem -- in other words, install plugins one at a time as you find them, not in bulk.
+
+All the above being said [LazyVim](https://github.com/LazyVim/LazyVim) (not to be confused with the package manager it uses, `lazy.nvim`) and [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) both seem like good options for new users, and from what I (@Julian) have seen do not ship with lots of cruft. So use them if they suit you.
+
 # Configuring `lean.nvim`
 
 # Filetypes & Lean File Behavior
