@@ -22,11 +22,16 @@ You should proceed with installing [Lean's version manager `elan`](https://githu
 
 ## `lean.nvim` (+ Plugin Managers)
 
-There are various plugin managers for Neovim, and every few years someone invents a new one and many people move to it for one reason or another. Neovim in fact ships with a [small package manager](https://neovim.io/doc/user/repeat.html#packages) which is based on the historically popular [pathogen.vim](https://github.com/tpope/vim-pathogen) and which is enough for some users. Other examples are [pckr.nvim](https://github.com/lewis6991/pckr.nvim) or [vim-plug](https://github.com/junegunn/vim-plug).
+There are a number of plugin managers for Neovim whose purpose is to make it easier to install third party plugins for the editor.
+Every few years someone invents a new one, and many people move over to it.
+Neovim even ships with a [small internal one](https://neovim.io/doc/user/repeat.html#packages) which is based on the venerable [pathogen.vim](https://github.com/tpope/vim-pathogen).
+Subjectively, most users still use some plugin manager beyond `:packadd`, with the most popular currently seemingly being [lazy.nvim](https://github.com/folke/lazy.nvim).
+Other examples are [pckr.nvim](https://github.com/lewis6991/pckr.nvim) or [vim-plug](https://github.com/junegunn/vim-plug).
 
-In general, `lean.nvim` should work with any of them, as after all any plugin manager ultimately works by modifying neovim's [`runtimepath`](https://neovim.io/doc/user/options.html#'runtimepath') in the same way.
+In general, `lean.nvim` should work with any of the above, as after all any plugin manager ultimately works by modifying the [`runtimepath`](https://neovim.io/doc/user/options.html#'runtimepath') within Neovim in essentially similar ways.
 
-If you have no preference, [`lazy.nvim`](https://github.com/folke/lazy.nvim) is well designed, fast, reasonably simple to configure, well documented and has a responsive maintainer. It's what I (@Julian) currently use.
+If you have no preference, [`lazy.nvim`](https://github.com/folke/lazy.nvim) is well designed, fast, reasonably simple to configure, well documented and has a responsive maintainer.
+It's what I (@Julian) currently use.
 
 ## Distributions of Neovim
 
