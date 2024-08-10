@@ -20,7 +20,7 @@ See also [Neovim's own short installation documentation](https://github.com/neov
 
 You should proceed with installing [Lean's version manager `elan`](https://github.com/leanprover/elan?tab=readme-ov-file#installation) or proceed with installation via [the community-built installation script for your operating system](https://leanprover-community.github.io/get_started.html).
 
-## Plugin Managers & `lean.nvim`
+## `lean.nvim` (+ Plugin Managers)
 
 There are various plugin managers for Neovim, and every few years someone invents a new one and many people move to it for one reason or another. Neovim in fact ships with a [small package manager](https://neovim.io/doc/user/repeat.html#packages) which is based on the historically popular [pathogen.vim](https://github.com/tpope/vim-pathogen) and which is enough for some users. Other examples are [pckr.nvim](https://github.com/lewis6991/pckr.nvim) or [vim-plug](https://github.com/junegunn/vim-plug).
 
