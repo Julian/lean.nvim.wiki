@@ -11,7 +11,7 @@ Please feel free to send feedback or additional questions if there's something y
 
 Neovim is available for every major operating system.
 You should install it via your package manager, unless it provides only an out of date version.
-If that is the case, you can find binaries provided on the [Neovim repository releases page](https://github.com/neovim/neovim/releases/) which should work for you.
+If that is the case, you can find binaries provided on the [Neovim releases page](https://github.com/neovim/neovim/releases/) which should work for you.
 See also [Neovim's own short installation documentation](https://github.com/neovim/neovim/?tab=readme-ov-file#install-from-package).
 
 ## Lean
