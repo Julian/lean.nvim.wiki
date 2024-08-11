@@ -41,22 +41,6 @@ call plug#end()
 
 to your `~/.config/nvim/init.vim` following the [vim-plug example](https://github.com/junegunn/vim-plug#example).
 
-### For Pathogen
-
-If you use [pathogen](https://github.com/tpope/vim-pathogen) as your plugin manager, run:
-
-```sh
-# your pathogen bundle directory
-cd $HOME/.config/nvim/bundle/
-git clone https://github.com/hrsh7th/cmp-nvim-lsp.git
-git clone https://github.com/hrsh7th/cmp-buffer.git
-git clone https://github.com/hrsh7th/cmp-path.git
-git clone https://github.com/hrsh7th/nvim-cmp.git
-git clone https://github.com/nvim-lua/plenary.nvim.git
-git clone https://github.com/neovim/nvim-lspconfig.git
-git clone https://github.com/Julian/lean.nvim.git
-```
-
 ## Configuration Files
 
 Create a new file, `~/.config/nvim/plugin/lean.lua`, whose contents are:
