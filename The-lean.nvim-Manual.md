@@ -80,12 +80,8 @@ You generally shouldn't modify this setting, particularly if you are contributin
 `lean.nvim` can be used in GitPod in a manner somewhat similar to VSCode.
 In particular, you can use `lean.nvim` to [contribute to Mathlib](https://github.com/leanprover-community/mathlib4/?tab=readme-ov-file#contributing).
 
-The Mathlib GitPod support will already install the latest stable release of Neovim for you anytime you open a Mathlib workspace in GitPod by visiting https://gitpod.io/new/#https://github.com/leanprover-community/Mathlib4.
-If your intention is to use `lean.nvim` and not VSCode in any form, you should pick `Terminal` as your desired editor:
-
-![Screenshot 2024-06-26 at 17 00 23](https://github.com/Julian/lean.nvim/assets/329822/c24f5f40-e397-49e7-a042-b9c734c35f4d)
-
-which will immediately drop you into a terminal with Mathlib cloned and where `nvim` will of course open Neovim.
+The Mathlib GitPod support will already install the latest stable release of Neovim for you anytime you open a Mathlib workspace in GitPod by visiting https://gitpod.io/new/?editor=xterm#https://github.com/leanprover-community/Mathlib4.
+The link above should automatically select `Terminal` (as opposed to VSCode) as your preferred editor, which is what you should use if you intend to use `lean.nvim`. After starting the workspace, you'll be dropped into a terminal with Mathlib cloned and where `nvim` will of course open Neovim.
 
 The key additional requirement is to ensure you have your own dotfiles being installed on GitPod workspaces, and that your own dotfiles include a Neovim setup which depends on `lean.nvim`!
 This setting is a GitPod-wide setting, with documentation [here on the GitPod site](https://www.gitpod.io/docs/configure/user-settings/dotfiles).
