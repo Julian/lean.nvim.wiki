@@ -49,10 +49,11 @@ All the above being said [LazyVim](https://github.com/LazyVim/LazyVim) (not to b
 
 # Filetypes & Lean File Behavior
 
-`lean.nvim` configures two [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
+`lean.nvim` configures three [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
 
 * `lean` for Lean source code files
 * `leaninfo` for Lean infoview windows
+* `leanstderr` for windows opened to show error messages emitted on standard error by the Lean language server (this is much less common to interact with than the first two)
 
 For any Neovim filetype, including the above, you can customize the behavior of buffers with the given filetype by adding your customizations to an [`ftplugin` file](https://neovim.io/doc/user/filetype.html#ftplugin-overrule).
 
