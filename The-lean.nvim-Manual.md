@@ -66,6 +66,34 @@ You generally shouldn't modify this setting, particularly if you are contributin
 
 # Interacting With Lean Files
 
+## The Infoview
+
+The infoview is the main interactive component of Lean.
+It displays information about any current proof state, and can render additional interactive elements which Lean calls "widgets".
+
+`lean.nvim`'s infoview is a *rich* neovim buffer -- it contains interactive elements beyond what is typical in a file.
+It also automatically updates as you move through a Lean file.
+
+### Toggling the Infoview
+
+If you haven't configured `lean.nvim` to do otherwise, whenever you enter a Lean file, an infoview will automatically be opened.
+If you wish to close it, you can call `require('lean.infoview').close()` or `require('lean.infoview').toggle()` (the latter of course can also be used to reopen it).
+When mappings are enabled, toggling the infoview is bound to `<LocalLeader>i`.
+
+### Customizing the Infoview
+
+There are a number of settings you can configure to slightly tweak what you see in `lean.nvim`'s infoview.
+These view options can be interactively tweaked by calling `require('lean.infovew').select_view_options()` which will open a *floating window* inside the infoview window.
+When mappings are enabled, you can also use `<LocalLeader>v` to bring this window up from within any Lean window.
+With the view options window open, use the `<Tab>` key to toggle any of the options from selected to unselected or vice versa.
+Press `<Enter>` to confirm your selections and the infoview will update, or `<Esc>` will cancel your selection and leave the options as they were.
+You can also use the `K` key on top of any option to get more information about what it configures.
+
+### Jumping Into & Out of the Infoview
+
+You can jump into the current infoview using the `require('lean.infoview').go_to()` function should you wish to navigate around it, copy things out of it, etc.
+When mappings are enabled, this function is also bound to `<LocalLeader><Tab>` in normal mode from any Lean file.
+
 ## Handling Lean Restarts & Refreshing Dependencies
 
 ## Filetypes & Lean File Behavior
@@ -99,11 +127,6 @@ Mine (@Julian)'s for instance is bound to [`<leader>a` in normal mode and `<C-a>
 You might also be interested in using the [actions-preview.nvim plugin](https://github.com/aznhe21/actions-preview.nvim) which can show a preview of what the code action will change before you have necessarily decided on one.
 
 Furthermore, in VSCode these show up as visually indicated yellow lightbulbs. If you are a fan of these indicators you can mirror the VSCode functionality with [nvim-lightbulb](https://github.com/kosayoda/nvim-lightbulb).
-
-## Jumping Into & Out of the Infoview
-
-You can jump into the current infoview using the `require('lean.infoview').go_to()` function should you wish to navigate around it, copy things out of it, etc.
-By default, this function is also bound to `<LocalLeader><Tab>` in normal mode from any Lean file.
 
 ## Using `lean.nvim` in Gitpod (& to Work On Mathlib4)
 
