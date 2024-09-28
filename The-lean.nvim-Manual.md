@@ -124,6 +124,9 @@ Furthermore, in VSCode these show up as visually indicated yellow lightbulbs. If
 
 ## Jumping Into & Out of the Infoview
 
+You can jump into the current infoview using the `require('lean.infoview').go_to()` function should you wish to navigate around it, copy things out of it, etc.
+By default, this function is also bound to `<LocalLeader><Tab>` in normal mode from any Lean file.
+
 # FAQ
 
 ## Should I use `lean.nvim`?
