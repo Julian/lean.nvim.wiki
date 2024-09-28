@@ -2,7 +2,7 @@
 Many of us already use Neovim across other programming languages, and hope to carry over what we are familiar with when using Lean.
 
 Inspired somewhat by the [VSCode Manual](https://raw.githubusercontent.com/leanprover/vscode-lean4/master/vscode-lean4/manual/manual.md), this page documents how to use `lean.nvim`.
-In doing so it is somewhat prescriptive in how you use the plugin; if you are an experienced (Neo)vim user with strong personal preferences, you certainly can and should ignore sections, but if you aren't, you might find what's here useful regardless of whether it is Lean-specific or not.
+In doing so it is somewhat prescriptive in how you use the plugin; if you are an experienced (Neo)vim user with strong personal preferences, you certainly can ignore sections below, but if you aren't, you might find what's here useful regardless of whether it is Lean-specific or not.
 Please feel free to send feedback or additional questions if there's something you had hoped would be answered here, or to simply edit the page!
 
 # Installation
