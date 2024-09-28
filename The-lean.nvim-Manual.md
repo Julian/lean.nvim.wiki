@@ -47,22 +47,12 @@ All the above being said [LazyVim](https://github.com/LazyVim/LazyVim) (not to b
 
 # Configuring `lean.nvim`
 
-# Filetypes & Lean File Behavior
-
-`lean.nvim` configures three [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
-
-* `lean` for Lean source code files
-* `leaninfo` for Lean infoview windows
-* `leanstderr` for windows opened to show error messages emitted on standard error by the Lean language server (this is much less common to interact with than the first two)
-
-For any Neovim filetype, including the above, you can customize the behavior of buffers with the given filetype by adding your customizations to an [`ftplugin` file](https://neovim.io/doc/user/filetype.html#ftplugin-overrule).
-
-For example, if you want to enable [spell checking](https://neovim.io/doc/user/spell.html#spell-quickstart) in Lean buffers, you might add the line `vim.wo.spell = true` to a file you can create at `~/.config/nvim/after/ftplugin/lean.lua`, which will run any time a buffer of type `lean` is opened.
-
 ## Configuring End-Of-Line Behavior
 
 Neovim will set [`endofline`](https://neovim.io/doc/user/options.html#'endofline') by default, ensuring that files always end with a line terminator.
 You generally shouldn't modify this setting, particularly if you are contributing to Mathlib, which [ensures that VSCode has the behavior Neovim has by default in this manner](https://github.com/leanprover-community/mathlib4/blob/6c7310ca89838d20ba6f0fb3c6a6091ff46d5d4c/.vscode/settings.json#L8).
+
+## Window & Text Widths
 
 ## Key Mappings
 
@@ -74,33 +64,21 @@ You generally shouldn't modify this setting, particularly if you are contributin
 
 ## Language Server Functionality
 
+# Interacting With Lean Files
+
 ## Handling Lean Restarts & Refreshing Dependencies
 
-## Gitpod (& Mathlib4)
+## Filetypes & Lean File Behavior
 
-`lean.nvim` can be used in GitPod in a manner somewhat similar to VSCode.
-In particular, you can use `lean.nvim` to [contribute to Mathlib](https://github.com/leanprover-community/mathlib4/?tab=readme-ov-file#contributing).
+`lean.nvim` configures three [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
 
-The Mathlib GitPod support will already install the latest stable release of Neovim for you anytime you open a Mathlib workspace in GitPod by visiting https://gitpod.io/new/?editor=xterm#https://github.com/leanprover-community/Mathlib4.
-The link above should automatically select `Terminal` (as opposed to VSCode) as your preferred editor, which is what you should use if you intend to use `lean.nvim`. After starting the workspace, you'll be dropped into a terminal with Mathlib cloned and where `nvim` will of course open Neovim.
+* `lean` for Lean source code files
+* `leaninfo` for Lean infoview windows
+* `leanstderr` for windows opened to show error messages emitted on standard error by the Lean language server (this is much less common to interact with than the first two)
 
-The key additional requirement is to ensure you have your own dotfiles being installed on GitPod workspaces, and that your own dotfiles include a Neovim setup which depends on `lean.nvim`!
-This setting is a GitPod-wide setting, with documentation [here on the GitPod site](https://www.gitpod.io/docs/configure/user-settings/dotfiles).
-Set this setting once to a repository which contains your dotfiles, including a Neovim setup.
-For example, for me (@Julian) I set this to https://github.com/Julian/dotfiles and thereby have these files cloned into every GitPod workspace.
+For any Neovim filetype, including the above, you can customize the behavior of buffers with the given filetype by adding your customizations to an [`ftplugin` file](https://neovim.io/doc/user/filetype.html#ftplugin-overrule).
 
-### Enabling Support in Other Lean Projects
-
-If you are maintaining a project downstream of Mathlib, or if you simply wish to ensure that GitPod support is present for your repository, be sure to install Neovim in your GitPod image.
-
-You can simply copy paste the entire [Mathlib GitPod Dockerfile](https://github.com/leanprover-community/mathlib4/blob/cf35070bb02a05a6405bf8b62238aeacf0583ea0/.docker/gitpod/Dockerfile) or you should at least ensure your own image runs the equivalent of the installation command shown there:
-
-```Dockerfile
-# install neovim (for any lean.nvim user), via tarball since the appimage doesn't work for some reason, and jammy's version is ancient
-RUN curl -s -L https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.tar.gz | tar xzf - && sudo mv nvim-linux64 /opt/nvim
-```
-
-## Window & Text Widths
+For example, if you want to enable [spell checking](https://neovim.io/doc/user/spell.html#spell-quickstart) in Lean buffers, you might add the line `vim.wo.spell = true` to a file you can create at `~/.config/nvim/after/ftplugin/lean.lua`, which will run any time a buffer of type `lean` is opened.
 
 ## Code Actions
 
@@ -126,6 +104,30 @@ Furthermore, in VSCode these show up as visually indicated yellow lightbulbs. If
 
 You can jump into the current infoview using the `require('lean.infoview').go_to()` function should you wish to navigate around it, copy things out of it, etc.
 By default, this function is also bound to `<LocalLeader><Tab>` in normal mode from any Lean file.
+
+## Using `lean.nvim` in Gitpod (& to Work On Mathlib4)
+
+`lean.nvim` can be used in Gitpod in a manner similar to VSCode.
+In particular, you can use `lean.nvim` to [contribute to Mathlib](https://github.com/leanprover-community/mathlib4/?tab=readme-ov-file#contributing).
+
+The Mathlib GitPod support will already install the latest stable release of Neovim for you anytime you open a Mathlib workspace in GitPod by visiting https://gitpod.io/new/?editor=xterm#https://github.com/leanprover-community/Mathlib4.
+The link above should automatically select `Terminal` (as opposed to VSCode) as your preferred editor, which is what you should use if you intend to use `lean.nvim`. After starting the workspace, you'll be dropped into a terminal with Mathlib cloned and where `nvim` will of course open Neovim.
+
+The key additional requirement is to ensure you have your own dotfiles being installed on GitPod workspaces, and that your own dotfiles include a Neovim setup which depends on `lean.nvim`!
+This setting is a GitPod-wide setting, with documentation [here on the GitPod site](https://www.gitpod.io/docs/configure/user-settings/dotfiles).
+Set this setting once to a repository which contains your dotfiles, including a Neovim setup.
+For example, for me (@Julian) I set this to https://github.com/Julian/dotfiles and thereby have these files cloned into every GitPod workspace.
+
+### Enabling Support in Other Lean Projects
+
+If you are maintaining a project downstream of Mathlib, or if you simply wish to ensure that GitPod support is present for your repository, be sure to install Neovim in your GitPod image.
+
+You can simply copy paste the entire [Mathlib GitPod Dockerfile](https://github.com/leanprover-community/mathlib4/blob/cf35070bb02a05a6405bf8b62238aeacf0583ea0/.docker/gitpod/Dockerfile) or you should at least ensure your own image runs the equivalent of the installation command shown there:
+
+```Dockerfile
+# install neovim (for any lean.nvim user), via tarball since the appimage doesn't work for some reason, and jammy's version is ancient
+RUN curl -s -L https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.tar.gz | tar xzf - && sudo mv nvim-linux64 /opt/nvim
+```
 
 # FAQ
 
