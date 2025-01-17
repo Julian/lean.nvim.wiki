@@ -114,7 +114,7 @@ When mappings are enabled, this function is also bound to `<LocalLeader><Tab>` i
 `lean.nvim` configures three [`filetypes`](https://neovim.io/doc/user/filetype.html#filetypes):
 
 * `lean` for Lean source code files
-* `leaninfo` for Lean infoview windows
+* `leaninfo` for Lean infoviews
 * `leanstderr` for windows opened to show error messages emitted on standard error by the Lean language server (this is much less common to interact with than the first two)
 
 For any Neovim filetype, including the above, you can customize the behavior of buffers with the given filetype by adding your customizations to an [`ftplugin` file](https://neovim.io/doc/user/filetype.html#ftplugin-overrule).
@@ -140,6 +140,65 @@ Mine (@Julian)'s for instance is bound to [`<leader>a` in normal mode and `<C-a>
 You might also be interested in using the [actions-preview.nvim plugin](https://github.com/aznhe21/actions-preview.nvim) which can show a preview of what the code action will change before you have necessarily decided on one.
 
 Furthermore, in VSCode these show up as visually indicated yellow lightbulbs. If you are a fan of these indicators you can mirror the VSCode functionality with [nvim-lightbulb](https://github.com/kosayoda/nvim-lightbulb).
+
+## Syntax Highlighting
+
+There are multiple bits of functionality working together to provide syntax highlighting of a Lean file (or generally often in any language).
+Some functionality is provided by the Lean language server, and therefore are not specific to Neovim and should match the experience in VSCode (or other environments).
+
+In particular:
+
+* Lean's language server has [support for sending semantic tokens](https://lean-lang.org/lean4/doc/semantic_highlighting.html?highlight=semantic#semantic-highlighting), which indicate specific and reliable information about what kind of Lean syntax is at various positions on the document.
+  In Neovim the client side of this picture is [`vim.lsp.semantic_tokens`](https://neovim.io/doc/user/lsp.html#lsp-semantic_tokens).
+  This syntax highlighting can take a moment to "show up", as when you open a file, a request is made to the Lean process running, and highlighting only appears when a response is received.
+* `lean.nvim` defines "classic" vim syntax highlighting in [syntax files](https://neovim.io/doc/user/syntax.html#_2.-syntax-files).
+  This syntax highlghting serves a few purposes: it kicks in immediately even before semantic token highlighting is available, and it occasionally "enriches" Lean semantic token highlighting in cases where the token information is less rich than one might want to differentiate different syntax.
+* The Lean LSP supports *document highlighting* of references and of other bits of Lean syntax, discussed below.
+* Experimental [tree-sitter](https://tree-sitter.github.io/) support for Lean was once attempted in [tree-sitter-lean](https://github.com/Julian/tree-sitter-lean), which provides yet another layer of syntax highlighting, but which for now has paused development, though it may be revisited at some point.
+  The advantage of tree-sitter support is as a competitor for the aforementioned classic vim syntax -- of which it is both richer (supporting general grammars rather than vim's traditional regular expressions-based syntax files), easier to maintain and more general (being usable outside of Neovim).
+
+### Document Highlighting
+
+Besides "static" syntax highlghting, Lean supports highlighting certain parts of a `.lean` file via document highlighting.
+For example, in this example code:
+
+```lean
+example : Nat := Id.run do
+  let _ ← Id.run do return 1
+  return 2
+```
+
+when the cursor is over the `return` on the second line, Lean will clarify that this `return` is from the immediately preceding `do` on the same line, whereas the `return` on the third line will highlight the surrounding `do` on line 1.
+
+In Neovim, this functionality is handled by [`vim.lsp.buf.document_highlight`](https://neovim.io/doc/user/lsp.html#vim.lsp.buf.document_highlight()), which Neovim (nor `lean.nvim`) does *not* invoke automatically.
+Instead, you may invoke it either via a keybinding, or by setting up an autocommand as suggested in the linked help documentation.
+
+Specifically, adding the lines beginning below with `if client.supports_method` to your `LspAttach` handler will tell Neovim to show these document highlights [on `CursorHold`](https://neovim.io/doc/user/autocmd.html#CursorHold), i.e. after a number of seconds with the cursor not moving:
+
+```lua
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+
+  -- rest of your attach handler
+
+  if client.supports_method('textDocument/documentHighlight') then
+    vim.api.nvim_create_autocmd('CursorHold', {
+      callback = vim.lsp.buf.document_highlight,
+      buffer = args.buf,
+      desc = 'Show document highlight on cursor hold.',
+    })
+    vim.api.nvim_create_autocmd('CursorMoved', {
+      callback = vim.lsp.buf.clear_references,
+      buffer = args.buf,
+      desc = 'Clear highlights when the cursor moves.',
+    })
+  end
+})
+```
+
+If you're adventurous and heavily rely on these highlights you could also attempt to perform them on `CursorMove` rather than `CursorHold`, though this will increase the amount of chatter between Neovim and the Lean server.
+Alternatively, the ['updatetime' Neovim option](https://neovim.io/doc/user/options.html#'updatetime') controls how quickly Neovim fires the `CursorHold` event (and therefore how long before your autocommand would fire), but note that this setting is global and therefore will affect *any* `CusrorHold` autocommands defined.
 
 ## Using `lean.nvim` in Gitpod (& to Work On Mathlib4)
 
