@@ -144,7 +144,8 @@ Furthermore, in VSCode these show up as visually indicated yellow lightbulbs. If
 ## Syntax Highlighting
 
 There are multiple bits of functionality working together to provide syntax highlighting of a Lean file (or generally often in any language).
-Some functionality is provided by the Lean language server, and therefore are not specific to Neovim and should match the experience in VSCode (or other environments).
+Some functionality is provided by the Lean language server, and therefore is not specific to Neovim and should match the experience in VSCode (or other environments).
+Some on the other hand *is* unique to `lean.nvim`.
 
 In particular:
 
