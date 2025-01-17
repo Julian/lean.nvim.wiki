@@ -60,6 +60,19 @@ You generally shouldn't modify this setting, particularly if you are contributin
 
 ### Ignoring Infoviews
 
+`lean.nvim`'s infoviews are windows which show Lean's goal state in a buffer.
+If you use a fuzzy finder such as [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) and use it to browse between open buffers, you may want to ignore these infoview buffers so that you don't accidentally open them in another window.
+You can rely on the naming convention for these buffers, which looks like `lean://<stuff>` to filter them from search.
+
+For example, for Telescope's [builtin buffer picker](https://github.com/nvim-telescope/telescope.nvim?tab=readme-ov-file#vim-pickers) you can make use of its `file_ignore_patterns` option.
+Here's an example of a keybinding you could add to your Neovim configuration which binds `<leader>b` to search through buffers while ignoring infoview buffers:
+
+```lua
+vim.keymap.set('n', '<leader>b', function()
+  return require('telescope.builtin').buffers{ file_ignore_patterns = { "lean://" } }
+end, { desc = 'Fuzzy find a current Neovim buffer, ignoring lean.nvim infoviews.' })
+```
+
 ### `olean`s and `ilean`s
 
 ## Language Server Functionality
