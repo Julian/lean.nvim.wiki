@@ -222,25 +222,8 @@ RUN curl -s -L https://github.com/neovim/neovim/releases/download/stable/nvim-li
 
 While an unanswerable personal question in general, we certainly hope the answer is yes!
 
-The main thing to be aware of is that `lean.nvim` is a hobby project maintained externally from Lean's core development, whereas the Lean VSCode extension is used by orders of magnitude more people and maintained by the same team developing the language itself.
+It's used by quite a few users, including members of the Lean FRO, so whilst it's certainly *different* from the experience using VSCode, it certainly is highly capable as a day-to-day tool for writing Lean.
 
-The experience using `lean.nvim` isn't quite the same as it is using VSCode.
-Besides fundamental differences in the editors (notably VSCode essentially embedding a full browser, which Lean widgets are free to rely on), `lean.nvim` also differs a bit in how fully polished it can feel.
-
-This is due to all three of:
-
-  * neovim plugins generally favoring programmatic configuration over graphical elements more typical in graphical IDEs
-  * `lean.nvim` assuming you're generally familiar with Neovim functionality *outside* of use with Lean
-  * `lean.nvim` being a hobby project
-
-`lean.nvim` may require a bit more digging in order to make it work how you like.
-If you are familiar with other Neovim plugins, this should be nothing terribly out of the ordinary.
-If you aren't, this manual may help point you towards some of what you may want to know.
-
-`lean.nvim` also leaves a bit more room for user customization, rather than trying to be a uniform setup for all users.
-This is consistent with the idea that Neovim is a bit more like an editor *framework* rather than a fully baked editor.
-Users often heavily customize it to fit the way they think.
-
-All the above being said, there definitely are a group of people using `lean.nvim` to do productive work in Lean!
+Do note that `lean.nvim` assumes you're generally familiar with Neovim functionality *outside* of use with Lean, so there might be a steeper learning curve if that isn't the case.
 
 ## What versions of `neovim` and / or Lean are supported by `lean.nvim`?
