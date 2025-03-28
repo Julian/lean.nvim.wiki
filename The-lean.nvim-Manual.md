@@ -93,6 +93,32 @@ With the view options window open, use the `<Tab>` key to toggle any of the opti
 Press `<Enter>` to confirm your selections and the infoview will update, or `<Esc>` will cancel your selection and leave the options as they were.
 You can also use the `K` key on top of any option to get more information about what it configures.
 
+#### Goal Markers
+
+Lean v4.19.0 introduces a way of showing *goal markers* -- little indications of where either an unsolved goal is left over, or alternatively where a proof is successful and all goals have been accomplished.
+
+For example, in the screenshot below you'll notice little `⚒` icons on two lines in the first proof where we haven't finished and you'll notice `🎉` in the sidebar for the two proofs at the bottom where we're done:
+
+![Screenshot 2025-03-28 at 18 17 35](https://github.com/user-attachments/assets/862a3121-d308-4302-89ce-5d511adfabd1)
+
+If these characters don't look good with your font, you can customize the characters used via two entries in the `infoview.goal_markers` table.
+An empty string disables the marker.
+
+For example (assuming you're using `lazy.nvim`):
+
+```lua
+{
+  'Julian/lean.nvim',
+  opts = {
+    infoview = {
+      goal_markers = { unsolved = '', accomplished = '✓' },
+    },
+  },
+}
+```
+
+will disable unsolved goals markers and use check marks to mark goals accomplished locations in the sign column.
+
 ### Jumping Into & Out of the Infoview
 
 You can jump into the current infoview using the `require('lean.infoview').go_to()` function should you wish to navigate around it, copy things out of it, etc.
