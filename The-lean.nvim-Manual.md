@@ -437,9 +437,7 @@ For example (assuming you're using `lazy.nvim`):
 {
   'Julian/lean.nvim',
   opts = {
-    infoview = {
-      goal_markers = { unsolved = '', accomplished = '✓' },
-    },
+    goal_markers = { unsolved = '', accomplished = '✓' },
   },
 }
 ```
@@ -591,7 +589,7 @@ In particular:
 
 ### Document Highlighting
 
-Besides "static" syntax highlghting, Lean supports highlighting certain parts of a `.lean` file via document highlighting.
+Besides "static" syntax highlighting, Lean supports highlighting certain parts of a `.lean` file via document highlighting.
 For example, in this example code:
 
 ```lean
