@@ -61,6 +61,15 @@ You generally shouldn't modify this setting, particularly if you are contributin
 
 ## Window & Text Widths
 
+### Window Borders
+
+It can be hard to see the contents of floating windows (such as those shown when hitting `K` to hover over something) without window borders.
+You can set the [`winborder`](https://neovim.io/doc/user/options.html#'winborder') option globally to add them:
+
+```lua
+vim.o.winborder = 'rounded'
+```
+
 ## Key Mappings
 
 If you've set `mappings = true` in your configuration (or have called `lean.use_suggested_mappings()` explicitly), a number of keys will be mapped either within Lean source files or within Infoview windows.
@@ -359,11 +368,28 @@ This can be configured by putting a line at the top of your `~/.config/nvim/init
 
 ## Telescope and Workspace Navigation
 
-### Ignoring Infoviews
+A fuzzy finder is arguably completely indispensable for modern editing with Neovim.
+It allows you to type subsections of "thing"s and "act" on the result.
+Most simply, the "things" are often paths, and "acting" is "jumping to the file" -- so one can type something as short as `alrinba<enter>` and immediately jump to `Mathlib/Algebra/Ring/Basic.lean`.
 
-`lean.nvim`'s infoviews are windows which show Lean's goal state in a buffer.
-We set [`nobuflisted`](https://neovim.io/doc/user/options.html#'buflisted'), which is Neovim's option for not including buffers in the buffer list.
-This means if you like using `:ls`, or if you use a fuzzy finder such as [`telescope.builtin.buffers()`](https://github.com/nvim-telescope/telescope.nvim?tab=readme-ov-file#pickers), you shouldn't see infoviews show up in your list.
+[Telescope](https://github.com/nvim-telescope/telescope.nvim) is one popular fuzzy finder for Neovim, and `lean.nvim` has some integration with it (described below).
+
+### Live Grep
+
+You can use Telescope's live grep scoped to your Lean project's search paths (including dependencies) via `lean.current_search_paths()`.
+See [here](https://github.com/Julian/dotfiles/blob/317070220ab0ed2512d3190915aa1d1d98d1b161/.config/nvim/ftplugin/lean.lua#L4-L8) for an example configuration, and below for a demo:
+
+[![asciicast](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF.svg)](https://asciinema.org/a/ktWNbNm46cxi7cgIi0RPVANaF)
+
+### Loogle
+
+If [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) is installed you can run `:Telescope loogle`
+to use https://loogle.lean-lang.org from within your editor:
+
+![image](https://github.com/Julian/lean.nvim/assets/33270164/5b1d5650-ac99-43b1-9d4a-47d9660617d7)
+![image](https://github.com/Julian/lean.nvim/assets/33270164/99b86dac-5a02-43ce-ba92-b13cbe482ff1)
+Pressing enter will insert the name of the theorem or definition you are hovering on at the current
+position of your cursor.
 
 ### `olean`s and `ilean`s
 
@@ -425,7 +451,58 @@ will disable unsolved goals markers and use check marks to mark goals accomplish
 You can jump into the current infoview using the `require('lean.infoview').go_to()` function should you wish to navigate around it, copy things out of it, etc.
 When mappings are enabled, this function is also bound to `<LocalLeader><Tab>` in normal mode from any Lean file.
 
+### Repositioning the Infoview on Screen Resize
+
+You can use the `infoview.reposition` function to move an infoview window to where it "belongs".
+
+If you do so in an `autocmd`, specifically on [`VimResized`](https://neovim.io/doc/user/autocmd.html#VimResized) events, you can move the infoview whenever the screen resizes:
+
+```lua
+vim.api.nvim_create_autocmd('VimResized', { callback = require('lean.infoview').reposition })
+```
+
+### Session Saving
+
+If you want to save your Neovim session to disk to recover upon re-opening, you need to be careful to avoid saving the infoview windows/buffers as part of that session data, as these are handled by the plugin, and doing so will result in extraneous windows being opened when you load the session.
+
+The builtin [`:mksession`](https://neovim.io/doc/user/starting.html#:mksession) command with its [`'sessionoptions'`](https://neovim.io/doc/user/options.html#'sessionoptions') unfortunately doesn't seem to provide the ability to filter out such buffers/windows. For that reason, you may want to make use of a plugin like [resession.nvim](https://github.com/stevearc/resession.nvim), and configure it like so:
+
+```lua
+local resession = require('resession')
+resession.setup({
+  buf_filter = function(bufnr)
+    -- filter out infoview buffers that start with "lean:"
+    -- (if you have an existing filter condition then "and" this onto that)
+    return not vim.startswith(vim.api.nvim_buf_get_name(bufnr), "lean:")
+  end,
+  autosave = {
+    enabled = true,
+    interval = 60,
+    notify = false,
+  },
+})
+
+vim.keymap.set('n', '<leader>sss', resession.save)
+vim.keymap.set('n', '<leader>ssl', resession.load)
+vim.keymap.set('n', '<leader>ssd', resession.delete)
+```
+
 ## Handling Lean Restarts & Refreshing Dependencies
+
+## Progress Bars
+
+`lean.nvim` shows progress information in the sign column (in highly technical terms, "orange bars") while Lean is processing your file.
+
+<img width="220" alt="Orange bars" src="https://user-images.githubusercontent.com/329822/136205220-55ce4b93-2a8e-4306-b061-438d76be03da.png">
+
+By default, Neovim will automatically show and hide the sign column, which can cause your file contents to shift horizontally.
+If you prefer that the sign column be shown always, even when no orange bars are shown indicating progress, the vim option to do so is:
+
+```lua
+vim.o.signcolumn = "yes"
+```
+
+which you can put in your configuration. See [`:h signcolumn`](https://neovim.io/doc/user/options.html#'signcolumn') for further details.
 
 ## Filetypes & Lean File Behavior
 
@@ -438,6 +515,25 @@ When mappings are enabled, this function is also bound to `<LocalLeader><Tab>` i
 For any Neovim filetype, including the above, you can customize the behavior of buffers with the given filetype by adding your customizations to an [`ftplugin` file](https://neovim.io/doc/user/filetype.html#ftplugin-overrule).
 
 For example, if you want to enable [spell checking](https://neovim.io/doc/user/spell.html#spell-quickstart) in Lean buffers, you might add the line `vim.wo.spell = true` to a file you can create at `~/.config/nvim/after/ftplugin/lean.lua`, which will run any time a buffer of type `lean` is opened.
+
+## Navigating Diagnostics
+
+You will often want to move forward (or back) to the nearest error or warning in your files.
+Neovim maps [`]d` and `[d`](https://neovim.io/doc/user/vim_diff.html#default-mappings) to jump to the next and previous diagnostic respectively.
+See [`:h vim.diagnostic.jump()`](https://neovim.io/doc/user/diagnostic.html#vim.diagnostic.jump()) for further details.
+
+If you want a slightly cleverer improvement, you can find an example of how to combine jumping to the next diagnostic with opening a float *only* if the virtual text doesn't already show you the full error [here](https://github.com/Julian/dotfiles/blob/fa820bc5ffaa2130d8f96f310578a29510434163/.config/nvim/init.lua#L354-L367).
+
+## Navigating Definitions
+
+When jumping back and forth to view definitions of Lean declarations (via `gd` or whichever key you have bound to go-to-definition) you should be aware of a few built-in features:
+
+* Hit `<C-w>]` to open definitions in a split instead of in the current buffer (see [`:h CTRL-W_]`](https://neovim.io/doc/user/tagsrch.html#CTRL-W_%5D) for further details)
+* You also may be interested in a plugin which opens them in floating windows, such as [rmagatti/goto-preview](https://github.com/rmagatti/goto-preview), or to do so inline in your own configuration. See [here](https://github.com/Julian/dotfiles/blob/fa820bc5ffaa2130d8f96f310578a29510434163/.config/nvim/lua/plugins/lsp.lua#L1-L13) for an example.
+
+The [jumplist](https://neovim.io/doc/user/motion.html#jumplist) is also very much your friend!
+Neovim keeps a record each time you "jump" the cursor, and going to a definition is a jump.
+What this means in practice is that after you hit `gd`, you can use `<C-o>` to jump back to where you were previously!
 
 ## Code Actions
 
@@ -469,6 +565,25 @@ In particular:
 * Lean's language server has [support for sending semantic tokens](https://lean-lang.org/lean4/doc/semantic_highlighting.html?highlight=semantic#semantic-highlighting), which indicate specific and reliable information about what kind of Lean syntax is at various positions on the document.
   In Neovim the client side of this picture is [`vim.lsp.semantic_tokens`](https://neovim.io/doc/user/lsp.html#lsp-semantic_tokens).
   This syntax highlighting can take a moment to "show up", as when you open a file, a request is made to the Lean process running, and highlighting only appears when a response is received.
+  You can find brief information on semantic highlighting in the [Lean Manual](https://lean-lang.org/lean4/doc/semantic_highlighting.html) some of which is VSCode-specific (but some which is not).
+
+  In particular, you can tweak similar settings in Neovim if you do not find that variables, particularly `autoImplicit` ones, are well differentiated from "real" terms.
+
+  You can use `:Inspect` to see all highlight groups active under your cursor, including any semantic tokens the Lean server has sent.
+
+  You should also look at your own chosen Neovim theme to decide which highlight groups, if any, are ones you want to link highlights *to* -- in other words, if your theme has a `Variable` highlight group, you may want to link `@lsp.type.variable` to this group, making them the same color.
+
+  You likely will not need to map *all* of the LSP highlight groups, as Neovim maps many LSP groups to things your theme will likely color correctly by default, but it will depend on the theme.
+  See `:h lsp-semantic-highlight` for a list of available groups, and the default mapping to other highlight groups.
+
+  To parallel what's in the Lean documentation, putting the below in a file such as `~/.config/nvim/after/syntax/lean.lua` will map Lean variables to the `Identifier` highlight group (which should make them a different color than other terms):
+
+  ```lua
+  vim.api.nvim_set_hl(0, '@lsp.type.variable', { link = 'Identifier' })
+  ```
+
+  Feel free to add additional such links if you notice other mis-highlighted syntax using your own theme.
+
 * `lean.nvim` defines "classic" vim syntax highlighting in [syntax files](https://neovim.io/doc/user/syntax.html#_2.-syntax-files).
   This syntax highlighting serves a few purposes: it kicks in immediately even before semantic token highlighting is available, and it occasionally "enriches" Lean semantic token highlighting in cases where the token information is less rich than one might want to differentiate different syntax.
 * The Lean LSP supports *document highlighting* of references and of other bits of Lean syntax, discussed below.
@@ -517,6 +632,34 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 If you're adventurous and heavily rely on these highlights you could also attempt to perform them on `CursorMove` rather than `CursorHold`, though this will increase the amount of chatter between Neovim and the Lean server.
 Alternatively, the ['updatetime' Neovim option](https://neovim.io/doc/user/options.html#'updatetime') controls how quickly Neovim fires the `CursorHold` event (and therefore how long before your autocommand would fire), but note that this setting is global and therefore will affect *any* `CusrorHold` autocommands defined.
+
+## Mathlib Style Linting
+
+The below configuration for [nvim-lint](https://github.com/mfussenegger/nvim-lint):
+
+```lua
+local lint = require('lint')
+
+lint.linters.mathlib4 = {
+  name = 'mathlib',
+  cmd = 'scripts/lint-style.py',
+  stdin = false,
+  stream = 'stdout',
+  ignore_exitcode = true,
+  parser = require('lint.parser').from_pattern(
+    '::(%l+) file=([^:]+),line=(%d+),code=ERR_(%w+)::[^ ]+ ERR_%w+: (.+)',
+    { 'severity', 'file', 'lnum', 'code', 'message' }
+  ),
+}
+
+lint.linters_by_ft = {
+  lean = { 'mathlib4' },
+}
+```
+
+should work for showing [`mathlib` style lint](https://github.com/leanprover-community/mathlib4/blob/master/scripts/lint-style.py) errors inline:
+
+![linting](https://user-images.githubusercontent.com/329822/128485044-b2e0c740-0c8a-45ce-99dc-0c32bc0c6a9e.png)
 
 ## Using `lean.nvim` in Gitpod (& to Work On Mathlib4)
 
