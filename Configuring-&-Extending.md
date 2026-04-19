@@ -10,18 +10,11 @@ Here are some examples of functionality you may want to be aware of, along with 
 ### Window Styling
 
 It can be hard to see the contents of floating windows (such as those shown when hitting `K` to hover over something) without window borders.
-If you prefer having them (which is recommended) you want to set:
+`lean.nvim`'s interactive hover already uses rounded borders by default.
+For all other floating windows, you can set the `winborder` option globally:
 
 ```lua
-vim.lsp.handlers['textDocument/hover'] = vim.lsp.with(vim.lsp.handlers.hover, { border = "single" })
-```
-
-once *globally* somewhere in your neovim configuration, which will apply it to all languages.
-
-There is a similar option for diagnostic floating windows which is set via e.g.:
-
-```lua
-vim.diagnostic.config{ severity_sort = true, float = { border = 'rounded' } }
+vim.o.winborder = 'rounded'
 ```
 
 ### Navigating Diagnostics
