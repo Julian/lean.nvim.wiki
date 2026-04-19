@@ -198,6 +198,19 @@ This can be configured by putting a line at the top of your `~/.config/nvim/init
     --
     -- See :help vim.lsp.Config for details.
     lsp = {
+      -- lean.nvim replaces some default LSP handlers with enhanced versions.
+      -- These can be individually disabled if they interfere with other plugins.
+      enhanced_handlers = {
+        -- Replace the default hover with an interactive popup where
+        -- subexpressions are clickable (press K or <CR> to see a type,
+        -- gd to jump to a definition, etc.)
+        hover = true,
+
+        -- Replace the default diagnostics handler with one which filters
+        -- silent diagnostics and renders multi-line diagnostic signs.
+        diagnostics = true,
+      },
+
       init_options = {
         -- See Lean.Lsp.InitializationOptions for details and further options.
 
