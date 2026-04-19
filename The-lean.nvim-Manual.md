@@ -2,7 +2,7 @@
 Many of us already use Neovim across other programming languages, and hope to carry over what we are familiar with when using Lean.
 
 Inspired somewhat by the [VSCode Manual](https://raw.githubusercontent.com/leanprover/vscode-lean4/master/vscode-lean4/manual/manual.md), this page documents how to use `lean.nvim`.
-In doing so it is somewhat prescriptive in how you use the plugin; if you are an experienced (Neo)vim user with strong personal preferences, you certainly can ignore sections below, but if you aren't, you might find what's here useful regardless of whether it is Lean-specific or not.
+In doing so it is somewhat prescriptive in how you use the plugin; if you are an experienced Neovim user with strong personal preferences, you certainly can ignore sections below, but if you aren't, you might find what's here useful regardless of whether it is Lean-specific or not.
 Please feel free to send feedback or additional questions if there's something you had hoped would be answered here, or to simply edit the page!
 
 # Installation
@@ -93,8 +93,8 @@ vim.keymap.set('n', '<leader>li', '<Plug>(LeanInfoviewToggle)', { buffer = true 
 
 ### In Lean Files
 
-The key binding `<LocalLeader>` below refers to a configurable prefix key within neovim.
-You can check what this key is set to within neovim by running the command `:echo maplocalleader`.
+The key binding `<LocalLeader>` below refers to a configurable prefix key within Neovim.
+You can check what this key is set to within Neovim by running the command `:echo maplocalleader`.
 An error like `E121: Undefined variable: maplocalleader` indicates that it may not be set to any key.
 This can be configured by putting a line at the top of your `~/.config/nvim/init.lua` of the form `vim.g.maplocalleader = '  '` (in this example, mapping `<LocalLeader>` to hitting the space key twice).
 
@@ -402,7 +402,7 @@ position of your cursor.
 The infoview is the main interactive component of Lean.
 It displays information about any current proof state, and can render additional interactive elements which Lean calls "widgets".
 
-`lean.nvim`'s infoview is a *rich* neovim buffer -- it contains interactive elements beyond what is typical in a file.
+`lean.nvim`'s infoview is a *rich* Neovim buffer -- it contains interactive elements beyond what is typical in a file.
 It also automatically updates as you move through a Lean file.
 
 ### Toggling the Infoview
@@ -414,7 +414,7 @@ When mappings are enabled, toggling the infoview is bound to `<LocalLeader>i`.
 ### Customizing the Infoview
 
 There are a number of settings you can configure to slightly tweak what you see in `lean.nvim`'s infoview.
-These view options can be interactively tweaked by calling `require('lean.infovew').select_view_options()` which will open a *floating window* inside the infoview window.
+These view options can be interactively tweaked by calling `require('lean.infoview').select_view_options()` which will open a *floating window* inside the infoview window.
 When mappings are enabled, you can also use `<LocalLeader>v` to bring this window up from within any Lean window.
 With the view options window open, use the `<Tab>` key to toggle any of the options from selected to unselected or vice versa.
 Press `<Enter>` to confirm your selections and the infoview will update, or `<Esc>` will cancel your selection and leave the options as they were.
@@ -428,7 +428,7 @@ For example, in the screenshot below you'll notice little `⚒` icons on two lin
 
 ![Screenshot 2025-03-28 at 18 17 35](https://github.com/user-attachments/assets/862a3121-d308-4302-89ce-5d511adfabd1)
 
-If these characters don't look good with your font, you can customize the characters used via two entries in the `infoview.goal_markers` table.
+If these characters don't look good with your font, you can customize the characters used via two entries in the `goal_markers` table.
 An empty string disables the marker.
 
 For example (assuming you're using `lazy.nvim`):
@@ -544,7 +544,7 @@ Examples of tactics which often suggest code action are the `?` family of tactic
 https://github.com/user-attachments/assets/d49dd472-1859-47f6-8cd1-dd9567f8bfb4
 
 This functionality isn't specific to Lean as a language, it works across any language server which sends code actions, so `lean.nvim` does not specifically interact or modify any functionality on your behalf here.
-The relevant neovim function is called [`vim.lsp.buf.code_action`](https://neovim.io/doc/user/lsp.html#vim.lsp.buf.code_action()).
+The relevant Neovim function is called [`vim.lsp.buf.code_action`](https://neovim.io/doc/user/lsp.html#vim.lsp.buf.code_action()).
 
 So, how do you use them? Neovim v0.11+ maps `gra` to `vim.lsp.buf.code_action` by default.
 If you dislike the default mapping, you can create your own mapping which simply calls this function.
@@ -565,9 +565,8 @@ In particular:
 * Lean's language server has [support for sending semantic tokens](https://lean-lang.org/lean4/doc/semantic_highlighting.html?highlight=semantic#semantic-highlighting), which indicate specific and reliable information about what kind of Lean syntax is at various positions on the document.
   In Neovim the client side of this picture is [`vim.lsp.semantic_tokens`](https://neovim.io/doc/user/lsp.html#lsp-semantic_tokens).
   This syntax highlighting can take a moment to "show up", as when you open a file, a request is made to the Lean process running, and highlighting only appears when a response is received.
-  You can find brief information on semantic highlighting in the [Lean Manual](https://lean-lang.org/lean4/doc/semantic_highlighting.html) some of which is VSCode-specific (but some which is not).
 
-  In particular, you can tweak similar settings in Neovim if you do not find that variables, particularly `autoImplicit` ones, are well differentiated from "real" terms.
+  You can tweak similar settings in Neovim if you do not find that variables, particularly `autoImplicit` ones, are well differentiated from "real" terms.
 
   You can use `:Inspect` to see all highlight groups active under your cursor, including any semantic tokens the Lean server has sent.
 
@@ -631,7 +630,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 ```
 
 If you're adventurous and heavily rely on these highlights you could also attempt to perform them on `CursorMove` rather than `CursorHold`, though this will increase the amount of chatter between Neovim and the Lean server.
-Alternatively, the ['updatetime' Neovim option](https://neovim.io/doc/user/options.html#'updatetime') controls how quickly Neovim fires the `CursorHold` event (and therefore how long before your autocommand would fire), but note that this setting is global and therefore will affect *any* `CusrorHold` autocommands defined.
+Alternatively, the ['updatetime' Neovim option](https://neovim.io/doc/user/options.html#'updatetime') controls how quickly Neovim fires the `CursorHold` event (and therefore how long before your autocommand would fire), but note that this setting is global and therefore will affect *any* [`CursorHold`](https://neovim.io/doc/user/autocmd.html#CursorHold) autocommands defined.
 
 ## Mathlib Style Linting
 
@@ -671,4 +670,4 @@ It's used by quite a few users, including members of the Lean FRO, so whilst it'
 
 Do note that `lean.nvim` assumes you're generally familiar with Neovim functionality *outside* of use with Lean, so there might be a steeper learning curve if that isn't the case.
 
-## What versions of `neovim` and / or Lean are supported by `lean.nvim`?
+## What versions of Neovim and / or Lean are supported by `lean.nvim`?
