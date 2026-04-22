@@ -269,6 +269,13 @@ This can be configured by putting a line at the top of your `~/.config/nvim/init
       leader = '\\',
     },
 
+    -- Terminal graphics configuration.
+    -- When enabled, lean.nvim renders rich content like images and SVGs
+    -- via the Kitty graphics protocol in terminals that support it.
+    graphics = {
+      enabled = true,
+    },
+
     -- Infoview support
     infoview = {
       -- Automatically open an infoview on entering a Lean buffer?
@@ -338,6 +345,13 @@ This can be configured by putting a line at the top of your `~/.config/nvim/init
     goal_markers = {
       unsolved = ' ⚒ ',    -- shown inline in incomplete proofs
       accomplished = '🎉', -- shown in the sign column for completed proofs
+    },
+
+    -- Diagnostic signs in the sign column.
+    -- When enabled, multi-line diagnostics show guide characters marking
+    -- their full range. Disable to restore vim.diagnostic's default signs.
+    signs = {
+      enabled = true,
     },
 
     -- Redirect Lean's stderr messages somewhere (to a buffer by default)
@@ -444,6 +458,35 @@ For example (assuming you're using `lazy.nvim`):
 
 will disable unsolved goals markers and use check marks to mark goals accomplished locations in the sign column.
 
+#### Goal Diff Highlighting
+
+When Lean marks a goal or hypothesis as inserted or removed, the goal prefix (`⊢`) or hypothesis name is highlighted to indicate the change.
+Inserted goals and hypotheses use the `DiffAdd` highlight group, and removed ones use `DiffDelete`.
+See the [highlight groups table](#highlight-groups) for the full list of diff-related groups.
+
+### Inline Images and SVGs
+
+`lean.nvim` can render images and SVGs directly in your terminal.
+`<img>` tags with data URIs display inline as raster graphics, and SVG elements are rasterized via [resvg](https://github.com/RazrFalcon/resvg) — all using the [Kitty graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/).
+This works in Kitty, WezTerm, Ghostty, and other terminals that support the protocol.
+
+Images scroll and clip correctly within the infoview window, and are cached to avoid redundant decoding or rasterization on re-render.
+
+SVG support requires installing resvg (`brew install resvg` or `cargo install resvg`).
+Raster images work without any extra dependencies.
+To disable terminal graphics entirely, set `graphics = { enabled = false }` in your `lean.setup` call.
+
+### Pins
+
+The infoview tracks the cursor position by default, but you can also place *pins* to keep a snapshot of the proof state at a specific location.
+Use `<LocalLeader>x` to place a pin and `<LocalLeader>c` to clear all pins.
+Each pin gets its own split window, making it easy to compare proof states side by side.
+
+### Infoview State
+
+The infoview window's background changes to signal when attention is needed — for example, when the LSP has stopped or when the infoview is paused.
+The highlight groups used for these states are [customizable](#highlight-groups).
+
 ### Jumping Into & Out of the Infoview
 
 You can jump into the current infoview using the `require('lean.infoview').go_to()` function should you wish to navigate around it, copy things out of it, etc.
@@ -522,6 +565,16 @@ See [`:h vim.diagnostic.jump()`](https://neovim.io/doc/user/diagnostic.html#vim.
 
 If you want a slightly cleverer improvement, you can find an example of how to combine jumping to the next diagnostic with opening a float *only* if the virtual text doesn't already show you the full error [here](https://github.com/Julian/dotfiles/blob/fa820bc5ffaa2130d8f96f310578a29510434163/.config/nvim/init.lua#L354-L367).
 
+### Diagnostic Signs in the Sign Column
+
+When a diagnostic spans multiple lines, the sign column shows guide characters marking the full range of the diagnostic rather than just its first line.
+This makes it easier to see exactly which code a diagnostic covers, especially for errors in multi-line definitions or tactic blocks.
+
+https://github.com/user-attachments/assets/d599ab77-5a97-4ab5-a973-b487d0c9ae74
+
+This is enabled by default via `lsp.enhanced_handlers.diagnostics`.
+If it interferes with another plugin's diagnostic sign handling, it can be disabled by setting `lsp = { enhanced_handlers = { diagnostics = false } }` in your `lean.setup` call, which restores `vim.diagnostic`'s default sign behavior.
+
 ## Navigating Definitions
 
 When jumping back and forth to view definitions of Lean declarations (via `gd` or whichever key you have bound to go-to-definition) you should be aware of a few built-in features:
@@ -532,6 +585,17 @@ When jumping back and forth to view definitions of Lean declarations (via `gd` o
 The [jumplist](https://neovim.io/doc/user/motion.html#jumplist) is also very much your friend!
 Neovim keeps a record each time you "jump" the cursor, and going to a definition is a jump.
 What this means in practice is that after you hit `gd`, you can use `<C-o>` to jump back to where you were previously!
+
+## Interactive Hover
+
+Pressing `K` in a Lean buffer opens an interactive hover popup where subexpressions are clickable — the same TUI system the infoview uses.
+Click on a type to see its own type, press `gd` to jump to its definition, and so on.
+The popup shows the full expression signature, the type rendered interactively, documentation, and import info.
+When the RPC session is unavailable it falls back to the standard `vim.lsp.buf.hover()`.
+
+https://github.com/user-attachments/assets/0c62cb86-756e-4745-9ac6-83173415518f
+
+This can be disabled via `lsp = { enhanced_handlers = { hover = false } }` if it interferes with another plugin.
 
 ## Code Actions
 
@@ -657,6 +721,74 @@ lint.linters_by_ft = {
 should work for showing [`mathlib` style lint](https://github.com/leanprover-community/mathlib4/blob/master/scripts/lint-style.py) errors inline:
 
 ![linting](https://user-images.githubusercontent.com/329822/128485044-b2e0c740-0c8a-45ce-99dc-0c32bc0c6a9e.png)
+
+# Highlight Groups
+
+`lean.nvim` defines the following highlight groups, all of which can be overridden in your colorscheme or configuration.
+Each is defined with `default = true`, so any user-defined highlight takes precedence.
+
+## Infoview
+
+| Highlight Group | Default Link | Description |
+|---|---|---|
+| `leanInfoGoals` | `Title` | Goal header (e.g. "1 goal") |
+| `leanInfoMultipleGoals` | `DiagnosticHint` | Goal header when there are multiple goals |
+| `leanInfoGoalCase` | `Statement` | Case name in a goal |
+| `leanInfoGoalPrefix` | `Operator` | Goal prefix (`⊢`) |
+| `leanInfoHypName` | `Type` | Hypothesis name |
+| `leanInfoInaccessibleHypName` | `Comment` | Inaccessible hypothesis name |
+| `leanInfoExpectedType` | `Special` | Expected type header |
+| `leanInfoComment` | `Comment` | Comments in the infoview |
+| `leanInfoSelected` | reverse + bold | Selected/clicked element |
+| `leanInfoHighlighted` | `Search` | Highlighted element (e.g. trace search matches) |
+
+## Infoview State
+
+These groups are applied to the infoview window's background (via `winhighlight`) to indicate its state.
+
+| Highlight Group | Default Link | Description |
+|---|---|---|
+| `leanInfoNCWarn` | `Folded` | Base warning state |
+| `leanInfoNCError` | `NormalFloat` | Base error state |
+| `leanInfoPaused` | `leanInfoNCWarn` | Infoview is paused |
+| `leanInfoImportsOutOfDate` | `leanInfoNCWarn` | File imports are out of date |
+| `leanInfoLSPDead` | `leanInfoNCError` | LSP client has stopped |
+
+## Goal Diffing
+
+| Highlight Group | Default Link | Description |
+|---|---|---|
+| `leanInfoHypNameInserted` | `DiffAdd` | Inserted hypothesis |
+| `leanInfoHypNameRemoved` | `DiffDelete` | Removed hypothesis |
+| `leanInfoGoalInserted` | `DiffAdd` | Inserted goal |
+| `leanInfoGoalRemoved` | `DiffDelete` | Removed goal |
+| `leanInfoDiffwasChanged` | `DiffText` | Subexpression that was changed |
+| `leanInfoDiffwillChange` | `DiffDelete` | Subexpression that will change |
+| `leanInfoDiffwasInserted` | `DiffAdd` | Subexpression that was inserted |
+| `leanInfoDiffwillInsert` | `DiffAdd` | Subexpression that will be inserted |
+| `leanInfoDiffwasDeleted` | `DiffDelete` | Subexpression that was deleted |
+| `leanInfoDiffwillDelete` | `DiffDelete` | Subexpression that will be deleted |
+
+## Widgets
+
+| Highlight Group | Default Link | Description |
+|---|---|---|
+| `widgetSuggestion` | `Title` | "Try this" suggestion text |
+| `widgetSuggestionSubgoals` | `Statement` | "Remaining subgoals" text |
+| `widgetChangedText` | `Visual` | Changed text in a widget |
+| `widgetLink` | `Tag` | Clickable link |
+| `widgetKbd` | `String` | Keyboard shortcut hint |
+| `widgetSelect` | `Special` | Select element |
+| `widgetElementHighlight` | `DiffChange` | Highlighted widget element |
+
+## Other
+
+| Highlight Group | Default Link | Description |
+|---|---|---|
+| `leanProgressBar` | orange foreground | File processing progress bar |
+| `leanUnsolvedGoals` | `DiagnosticInfo` | Unsolved goal marker |
+| `leanGoalsAccomplishedSign` | `DiagnosticInfo` | Goals accomplished sign |
+| `leanAbbreviationMark` | underline, gray | Abbreviation expansion underline |
 
 # FAQ
 
