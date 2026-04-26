@@ -9,10 +9,12 @@ Please feel free to send feedback or additional questions if there's something y
 
 ## Neovim
 
-Neovim is available for every major operating system.
+Neovim is available for every major operating system, and `lean.nvim` requires version 0.12 or later.
 You should install it via your package manager, unless it provides only an out of date version.
 If that is the case, you can find binaries provided on the [Neovim releases page](https://github.com/neovim/neovim/releases/) which should work for you.
 See also [Neovim's own short installation documentation](https://github.com/neovim/neovim/?tab=readme-ov-file#install-from-package).
+
+On macOS, [Homebrew](https://brew.sh/) is a reliable choice; once it is installed, run `brew install neovim` in a terminal.
 
 ## Lean
 
@@ -69,6 +71,17 @@ You can set the [`winborder`](https://neovim.io/doc/user/options.html#'winborder
 ```lua
 vim.o.winborder = 'rounded'
 ```
+
+## Diagnostics
+
+By default, Neovim only updates diagnostics once you leave insert mode.
+Since Lean's elaboration runs as you type, you will likely want them updated continuously:
+
+```lua
+vim.diagnostic.config{ update_in_insert = true }
+```
+
+See [`:h vim.diagnostic.config`](https://neovim.io/doc/user/diagnostic.html#vim.diagnostic.config()) for the full list of options.
 
 ## Key Mappings
 
