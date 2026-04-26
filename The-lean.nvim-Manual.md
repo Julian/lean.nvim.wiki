@@ -131,7 +131,9 @@ This can be configured by putting a line at the top of your `~/.config/nvim/init
 | -------------------- | -------------------------------------------------- | ----------------------------------------------------------------- |
 | `<CR>`               | `<Plug>(LeanInfoviewClick)`                        | click a widget or interactive area of the infoview                |
 | `K`                  | `<Plug>(LeanInfoviewClick)`                        | same as `<CR>`                                                    |
-| `gK`                 | `<Plug>(LeanInfoviewSelect)`                       | "select" a widget or interactive area ("shift+click")             |
+| `<LeftMouse>`        | `<Plug>(LeanInfoviewMouseClick)`                   | same as `<CR>` for the element under the mouse                    |
+| `gK`                 | `<Plug>(LeanInfoviewSelect)`                       | "select" a widget or interactive area                             |
+| `<C-LeftMouse>`      | `<Plug>(LeanInfoviewMouseSelect)`                  | same as `gK` for the element under the mouse                      |
 | `<Tab>`              | `<Plug>(LeanInfoviewEnterTooltip)`                 | jump into a tooltip (from a widget click)                         |
 | `<S-Tab>`            | `<Plug>(LeanInfoviewParentTooltip)`                | jump out of a tooltip and back to its parent                      |
 | `<Esc>`              | `<Plug>(LeanInfoviewClearAll)`                     | clear all open tooltips                                           |
@@ -721,6 +723,26 @@ lint.linters_by_ft = {
 should work for showing [`mathlib` style lint](https://github.com/leanprover-community/mathlib4/blob/master/scripts/lint-style.py) errors inline:
 
 ![linting](https://user-images.githubusercontent.com/329822/128485044-b2e0c740-0c8a-45ce-99dc-0c32bc0c6a9e.png)
+
+## Mouse Support
+
+Yes, your mouse works in the infoview, on the off chance you want to use one in Neovim.
+
+Left-click fires `<Plug>(LeanInfoviewMouseClick)` (the same thing `<CR>` does).
+Ctrl-click fires `<Plug>(LeanInfoviewMouseSelect)` (the same thing `gK` does — what's conventionally called "shift+click" elsewhere).
+
+Why ctrl-click rather than shift+click?
+Most terminals (notably Kitty) reserve shift+click for native text selection regardless of whether the running application has requested mouse reporting, so binding it doesn't fire reliably.
+If your terminal does forward shift+click, you can rebind it:
+
+```lua
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'leaninfo',
+  callback = function(args)
+    vim.keymap.set('n', '<S-LeftMouse>', '<Plug>(LeanInfoviewMouseSelect)', { buffer = args.buf, remap = true })
+  end,
+})
+```
 
 # Highlight Groups
 
