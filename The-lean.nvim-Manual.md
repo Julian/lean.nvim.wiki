@@ -27,8 +27,7 @@ You should proceed with installing [Lean's version manager `elan`](https://githu
 If you are using Neovim 0.12 or later, you can use the builtin plugin manager `vim.pack` and install and configure `lean.nvim` by putting
 ```lua
 vim.pack.add({ "https://github.com/Julian/lean.nvim" })
-
-require("lean").setup({ mappings = true })
+vim.g.lean_config = { mappings = true }
 ```
 somewhere in your Neovim lua configuration. The meaning of `mappings = true` is documented in the [Key mappings section](https://github.com/Julian/lean.nvim/wiki/The-lean.nvim-Manual#key-mappings) below. This is enough to get a fully functional `lean.nvim` (but you will probably enjoy it more if you also have some LSP key bindings).
 
@@ -217,7 +216,7 @@ This can be configured by putting a line at the top of your `~/.config/nvim/init
 ```lua
   ---@module 'lean'
   ---@type lean.Config
-  require('lean').setup {
+  vim.g.lean_config = {
     -- Enable suggested mappings?
     --
     -- false by default, true to enable
@@ -489,7 +488,7 @@ Images scroll and clip correctly within the infoview window, and are cached to a
 
 SVG support requires installing resvg (`brew install resvg` or `cargo install resvg`).
 Raster images work without any extra dependencies.
-To disable terminal graphics entirely, set `graphics = { enabled = false }` in your `lean.setup` call.
+To disable terminal graphics entirely, set `graphics = { enabled = false }` in `vim.g.lean_config`.
 
 ### Pins
 
@@ -588,7 +587,7 @@ This makes it easier to see exactly which code a diagnostic covers, especially f
 https://github.com/user-attachments/assets/d599ab77-5a97-4ab5-a973-b487d0c9ae74
 
 This is enabled by default via `lsp.enhanced_handlers.diagnostics`.
-If it interferes with another plugin's diagnostic sign handling, it can be disabled by setting `lsp = { enhanced_handlers = { diagnostics = false } }` in your `lean.setup` call, which restores `vim.diagnostic`'s default sign behavior.
+If it interferes with another plugin's diagnostic sign handling, it can be disabled by setting `lsp = { enhanced_handlers = { diagnostics = false } }` in `vim.g.lean_config`, which restores `vim.diagnostic`'s default sign behavior.
 
 ## Navigating Definitions
 
