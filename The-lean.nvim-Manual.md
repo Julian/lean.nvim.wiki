@@ -550,14 +550,7 @@ vim.keymap.set('n', '<leader>ssd', resession.delete)
 
 <img width="220" alt="Orange bars" src="https://user-images.githubusercontent.com/329822/136205220-55ce4b93-2a8e-4306-b061-438d76be03da.png">
 
-By default, Neovim will automatically show and hide the sign column, which can cause your file contents to shift horizontally.
-If you prefer that the sign column be shown always, even when no orange bars are shown indicating progress, the vim option to do so is:
-
-```lua
-vim.o.signcolumn = "yes"
-```
-
-which you can put in your configuration. See [`:h signcolumn`](https://neovim.io/doc/user/options.html#'signcolumn') for further details.
+By default, Neovim will automatically show and hide the sign column, which can cause your file contents to shift horizontally. The plugin changes `signcolumn` to `yes:1` in Lean buffers, so that the sign column is always shown, even when no orange bars are shown indicating progress. See [`:h signcolumn`](https://neovim.io/doc/user/options.html#'signcolumn') for further details.
 
 ## Filetypes & Lean File Behavior
 
